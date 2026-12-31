@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7425fe1] - 2026-12-31 15:20:37 IST
+
+- **Progression**: `d48e93e` --> `d5c5da3` --> `7425fe1`
+- **Old Commit Hash**: `d48e93e` (changelog commit: `d5c5da3`)
+- **New Commit Hash**: `7425fe1`
+- **Timestamp (IST)**: `2026-12-31 15:20:37 IST`
+- **Commit Message**: `feat(faq): add searchable FAQ section for government applications`
+
+### Progression Summary
+Added FaqItem model, kFaqCategories, kFaqItems (8 Q&As across General, Fees, Documents, Eligibility, and Tracking), and searchFaqs helper in faq_item.dart.
+Created FaqScreen with FeeoraSearchBar, category filter chips, and expandable FAQ cards answering common government application questions.
+Wired HomeScreen Support quick action and ProfileScreen FAQs & Help row to open FaqScreen, and added unit and widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [d48e93e] - 2026-12-31 15:17:06 IST
 
 - **Progression**: `424e4c7` --> `dfb7132` --> `d48e93e`
