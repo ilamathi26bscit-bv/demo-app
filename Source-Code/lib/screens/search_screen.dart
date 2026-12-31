@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/application_record.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fee_badge.dart';
 import '../widgets/feeora_search_bar.dart';
 import 'category_services_screen.dart';
 
@@ -468,7 +469,7 @@ class _ApplicationResultTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${record.id} • ${record.categoryLabel} • ${record.submittedDate}',
+                      '${record.id} • ${record.categoryLabel} • Fee: ${record.feeLabel}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -582,20 +583,13 @@ class _ServiceResultTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    service.feeLabel,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                      color: accent,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Icon(Icons.chevron_right, size: 17, color: subtitleColor),
-                ],
+              FeeBadge(
+                feeLabel: service.feeLabel,
+                caption: 'App. Fee',
+                accentColor: category.accentColor,
+                accentSoftColor: category.accentSoftColor,
+                darkAccentColor: category.darkAccentColor,
+                darkAccentSoftColor: category.darkAccentSoftColor,
               ),
             ],
           ),

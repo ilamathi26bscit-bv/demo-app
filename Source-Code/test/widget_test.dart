@@ -119,4 +119,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Popular searches'), findsOneWidget);
   });
+
+  test('Every government service exposes explicit application fee info', () {
+    for (final category in kGovServiceCategories) {
+      expect(category.feeRangeLabel, isNotEmpty);
+      for (final service in category.services) {
+        expect(service.applicationFee, greaterThanOrEqualTo(0));
+        expect(service.feeSummaryLabel, startsWith('Application Fee:'));
+      }
+    }
+
+    expect(kGovServiceCategories[0].feeRangeLabel, 'Free – ₹450');
+    expect(kGovServiceCategories[1].feeRangeLabel, '₹60 – ₹100');
+  });
+
+  testWidgets('Category detail screen displays fees and fee breakdown sheet', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+
+    await tester.tap(find.text('Services'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ServiceCategoryCard, 'Certificates'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Application Fee'), findsWidgets);
+    expect(find.text('Fee Transparency'), findsOneWidget);
+    expect(find.text('₹60'), findsWidgets);
+
+    await tester.tap(find.text('Income Certificate'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Portal Convenience Fee'), findsOneWidget);
+    expect(find.text('Total Payable'), findsOneWidget);
+  });
 }

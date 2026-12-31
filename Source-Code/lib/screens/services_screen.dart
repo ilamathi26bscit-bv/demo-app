@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/application_record.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fee_badge.dart';
 import '../widgets/feeora_search_bar.dart';
 import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
@@ -293,15 +294,14 @@ class _ServicesScreenState extends State<ServicesScreen> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Text(
-                                match.service.feeLabel,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: isDark
-                                      ? match.category.darkAccentColor
-                                      : match.category.accentColor,
-                                ),
+                              FeeBadge(
+                                feeLabel: match.service.feeLabel,
+                                caption: 'App. Fee',
+                                accentColor: match.category.accentColor,
+                                accentSoftColor: match.category.accentSoftColor,
+                                darkAccentColor: match.category.darkAccentColor,
+                                darkAccentSoftColor:
+                                    match.category.darkAccentSoftColor,
                               ),
                             ],
                           ),
@@ -364,15 +364,14 @@ class _ServicesScreenState extends State<ServicesScreen> {
                                       ),
                                     ),
                                   ),
-                                  Text(
-                                    service.feeLabel,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      color: isDark
-                                          ? category.darkAccentColor
-                                          : category.accentColor,
-                                    ),
+                                  const SizedBox(width: 8),
+                                  FeeBadge(
+                                    feeLabel: service.feeLabel,
+                                    accentColor: category.accentColor,
+                                    accentSoftColor: category.accentSoftColor,
+                                    darkAccentColor: category.darkAccentColor,
+                                    darkAccentSoftColor:
+                                        category.darkAccentSoftColor,
                                   ),
                                 ],
                               ),

@@ -15,6 +15,7 @@ class GovServiceItem {
     required this.title,
     required this.subtitle,
     required this.feeLabel,
+    required this.applicationFee,
     required this.processingTime,
     required this.icon,
   });
@@ -23,8 +24,17 @@ class GovServiceItem {
   final String title;
   final String subtitle;
   final String feeLabel;
+  final int applicationFee;
   final String processingTime;
   final IconData icon;
+
+  bool get isFreeFee => applicationFee == 0;
+
+  String get formattedFeeWithZero =>
+      isFreeFee ? 'Free (₹0)' : '₹$applicationFee';
+
+  String get feeSummaryLabel =>
+      isFreeFee ? 'Application Fee: Free (₹0)' : 'Application Fee: ₹$applicationFee';
 }
 
 class GovServiceCategory {
@@ -51,6 +61,30 @@ class GovServiceCategory {
   final Color darkAccentColor;
   final Color darkAccentSoftColor;
   final List<GovServiceItem> services;
+
+  String get feeRangeLabel {
+    if (services.isEmpty) {
+      return 'Free';
+    }
+    var minFee = services.first.applicationFee;
+    var maxFee = services.first.applicationFee;
+    for (final service in services) {
+      if (service.applicationFee < minFee) {
+        minFee = service.applicationFee;
+      }
+      if (service.applicationFee > maxFee) {
+        maxFee = service.applicationFee;
+      }
+    }
+    if (maxFee == 0) {
+      return 'Free';
+    }
+    if (minFee == maxFee) {
+      return '₹$minFee';
+    }
+    final minLabel = minFee == 0 ? 'Free' : '₹$minFee';
+    return '$minLabel – ₹$maxFee';
+  }
 }
 
 class GovServiceSearchResult {
@@ -115,6 +149,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Post-Matric Scholarship',
         subtitle: 'Apply or renew annual student scholarship support',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '10–15 days',
         icon: Icons.account_balance_outlined,
       ),
@@ -123,6 +158,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Board & University Exam Fee',
         subtitle: 'Pay semester and public examination fees online',
         feeLabel: '₹450',
+        applicationFee: 450,
         processingTime: 'Instant',
         icon: Icons.assignment_outlined,
       ),
@@ -131,6 +167,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Bonafide & Hall Ticket',
         subtitle: 'Request verified student certificates and admit cards',
         feeLabel: '₹50',
+        applicationFee: 50,
         processingTime: '2–3 days',
         icon: Icons.menu_book_outlined,
       ),
@@ -139,6 +176,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Migration & Equivalence',
         subtitle: 'Academic transfer approval and mark sheet verification',
         feeLabel: '₹200',
+        applicationFee: 200,
         processingTime: '5–7 days',
         icon: Icons.fact_check_outlined,
       ),
@@ -160,6 +198,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Income Certificate',
         subtitle: 'Official annual family income proof from revenue office',
         feeLabel: '₹60',
+        applicationFee: 60,
         processingTime: '5–7 days',
         icon: Icons.description_outlined,
       ),
@@ -168,6 +207,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Community Certificate',
         subtitle: 'Verified caste and community status certificate',
         feeLabel: '₹60',
+        applicationFee: 60,
         processingTime: '7–10 days',
         icon: Icons.badge_outlined,
       ),
@@ -176,6 +216,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Birth & Death Extract',
         subtitle: 'Digital copy of registered birth or death certificate',
         feeLabel: '₹100',
+        applicationFee: 100,
         processingTime: '1–3 days',
         icon: Icons.child_care_outlined,
       ),
@@ -184,6 +225,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Nativity & Residence Proof',
         subtitle: 'State domicile and address verification certificate',
         feeLabel: '₹60',
+        applicationFee: 60,
         processingTime: '5–7 days',
         icon: Icons.home_work_outlined,
       ),
@@ -205,6 +247,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Public Exam Applications',
         subtitle: 'Submit applications and pay fees for state/central posts',
         feeLabel: '₹150',
+        applicationFee: 150,
         processingTime: 'Instant',
         icon: Icons.assignment_outlined,
       ),
@@ -213,6 +256,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Employment Registration',
         subtitle: 'New registration, qualification update, and renewal',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '2–3 days',
         icon: Icons.badge_outlined,
       ),
@@ -221,6 +265,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Skill Development Training',
         subtitle: 'Enroll in certified vocational and youth training batches',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '3–5 days',
         icon: Icons.engineering_outlined,
       ),
@@ -229,6 +274,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Interview & Verification',
         subtitle: 'Download call letters and upload job verification docs',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '1–2 days',
         icon: Icons.fact_check_outlined,
       ),
@@ -250,6 +296,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Old Age & Social Pension',
         subtitle: 'Monthly pension enrollment and beneficiary status check',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '15–20 days',
         icon: Icons.elderly_outlined,
       ),
@@ -258,6 +305,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Health Insurance Card',
         subtitle: 'Apply for cashless family medical welfare coverage',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '7–10 days',
         icon: Icons.local_hospital_outlined,
       ),
@@ -266,6 +314,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Housing Subsidy Scheme',
         subtitle: 'Assistance for affordable home construction and repair',
         feeLabel: 'Free',
+        applicationFee: 0,
         processingTime: '20–30 days',
         icon: Icons.house_outlined,
       ),
@@ -274,6 +323,7 @@ const List<GovServiceCategory> kGovServiceCategories = [
         title: 'Ration & Family Card',
         subtitle: 'Add family members, address changes, and subsidy updates',
         feeLabel: '₹25',
+        applicationFee: 25,
         processingTime: '7–12 days',
         icon: Icons.family_restroom_outlined,
       ),
