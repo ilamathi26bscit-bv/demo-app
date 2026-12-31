@@ -12,6 +12,7 @@ import '../widgets/home_hero_card.dart';
 import '../widgets/quick_action_tile.dart';
 import '../widgets/service_category_card.dart';
 import 'application_status_screen.dart';
+import 'bookmarks_screen.dart';
 import 'category_services_screen.dart';
 import 'dashboard_screen.dart';
 import 'deadlines_screen.dart';
@@ -130,6 +131,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const NewAnnouncementsScreen(),
+      ),
+    );
+  }
+
+  void _openBookmarks(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const BookmarksScreen(),
       ),
     );
   }
@@ -318,9 +327,9 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: QuickActionTile(
-                      icon: Icons.qr_code_scanner,
-                      label: 'Scan QR',
-                      onTap: () => _showComingSoon(context, 'QR payment'),
+                      icon: Icons.bookmarks_outlined,
+                      label: 'Saved',
+                      onTap: () => _openBookmarks(context),
                     ),
                   ),
                   const SizedBox(width: 8),

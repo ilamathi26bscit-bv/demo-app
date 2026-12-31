@@ -9,6 +9,7 @@ import 'package:rainwater_calculator/models/government_scheme.dart';
 import 'package:rainwater_calculator/models/notification_alert.dart';
 import 'package:rainwater_calculator/models/service_category.dart';
 import 'package:rainwater_calculator/models/user_profile.dart';
+import 'package:rainwater_calculator/services/bookmark_service.dart';
 import 'package:rainwater_calculator/widgets/feeora_search_bar.dart';
 import 'package:rainwater_calculator/widgets/service_category_card.dart';
 
@@ -433,5 +434,24 @@ void main() {
     await tester.pump();
     expect(find.text('Same-Day e-Certificate Desk'), findsNothing);
     expect(find.text('Digital Merit Grant 2027'), findsOneWidget);
+  });
+
+  testWidgets('Bookmarks save and remove frequently used services', (
+    tester,
+  ) async {
+    BookmarkService.reset(initial: <String>{'edu_scholarship'});
+    expect(BookmarkService.isBookmarked('edu_scholarship'), isTrue);
+    expect(BookmarkService.isBookmarked('cert_birth'), isFalse);
+
+    BookmarkService.toggle('cert_birth');
+    expect(BookmarkService.isBookmarked('cert_birth'), isTrue);
+
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Saved Services'), findsOneWidget);
+    expect(find.text('2 Saved Services'), findsOneWidget);
+    expect(find.text('Birth & Death Extract'), findsOneWidget);
   });
 }

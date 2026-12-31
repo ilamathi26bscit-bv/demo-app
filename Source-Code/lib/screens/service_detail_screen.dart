@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/service_category.dart';
+import '../services/bookmark_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/application_modes_card.dart';
 import '../widgets/application_steps_section.dart';
@@ -46,7 +47,39 @@ class ServiceDetailScreen extends StatelessWidget {
     final accent = isDark ? category.darkAccentColor : category.accentColor;
 
     return Scaffold(
-      appBar: AppBar(title: Text(service.title)),
+      appBar: AppBar(
+        title: Text(service.title),
+        actions: [
+          ValueListenableBuilder<Set<String>>(
+            valueListenable: BookmarkService.bookmarkedIds,
+            builder: (context, ids, __) {
+              final saved = ids.contains(service.id);
+              return IconButton(
+                tooltip: saved ? 'Remove bookmark' : 'Bookmark service',
+                onPressed: () {
+                  final added = BookmarkService.toggle(service.id);
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          added
+                              ? 'Saved ${service.title} to bookmarks.'
+                              : 'Removed ${service.title} from bookmarks.',
+                        ),
+                        behavior: SnackBarBehavior.floating,
+                        backgroundColor: FeeoraColors.navy,
+                      ),
+                    );
+                },
+                icon: Icon(
+                  saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final horizontalPadding = constraints.maxWidth > 680

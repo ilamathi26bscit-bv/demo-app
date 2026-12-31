@@ -9,6 +9,7 @@ import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
 import 'search_screen.dart';
 import 'service_detail_screen.dart';
+import 'bookmarks_screen.dart';
 
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({super.key});
@@ -83,7 +84,20 @@ class _ServicesScreenState extends State<ServicesScreen> {
             .toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Government Services')),
+      appBar: AppBar(
+        title: const Text('Government Services'),
+        actions: [
+          IconButton(
+            tooltip: 'Saved services',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const BookmarksScreen(),
+              ),
+            ),
+            icon: const Icon(Icons.bookmarks_outlined),
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final horizontalPadding = constraints.maxWidth > 680
