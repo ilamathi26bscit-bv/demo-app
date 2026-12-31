@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/models/application_record.dart';
+import 'package:rainwater_calculator/models/notification_alert.dart';
 import 'package:rainwater_calculator/models/service_category.dart';
 import 'package:rainwater_calculator/widgets/feeora_search_bar.dart';
 import 'package:rainwater_calculator/widgets/service_category_card.dart';
@@ -212,5 +213,22 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('Notification bell opens Alerts & Reminders and marks read', (
+    tester,
+  ) async {
+    expect(countUnreadAlerts(kInitialAlerts), 3);
+
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.tap(find.byTooltip('Notifications'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Alerts & Reminders'), findsOneWidget);
+    expect(find.text('3 unread reminders'), findsOneWidget);
+
+    await tester.tap(find.text('Mark all read'));
+    await tester.pump();
+    expect(find.text('All caught up!'), findsOneWidget);
   });
 }

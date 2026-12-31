@@ -9,6 +9,7 @@ import '../widgets/home_hero_card.dart';
 import '../widgets/quick_action_tile.dart';
 import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
+import 'notifications_screen.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -37,6 +38,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const SearchScreen(),
+      ),
+    );
+  }
+
+  void _openNotifications(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const NotificationsScreen(),
       ),
     );
   }
@@ -113,7 +122,7 @@ class HomeScreen extends StatelessWidget {
                     icon: Icons.notifications_outlined,
                     tooltip: 'Notifications',
                     showBadge: true,
-                    onTap: () => _showComingSoon(context, 'Fee reminders'),
+                    onTap: () => _openNotifications(context),
                   ),
                   const SizedBox(width: 8),
                   Tooltip(
