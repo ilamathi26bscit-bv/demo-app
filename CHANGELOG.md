@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d873374] - 2026-12-31 15:14:26 IST
+
+- **Progression**: `33639ee` --> `373e86b` --> `d873374`
+- **Old Commit Hash**: `33639ee` (changelog commit: `373e86b`)
+- **New Commit Hash**: `d873374`
+- **Timestamp (IST)**: `2026-12-31 15:14:26 IST`
+- **Commit Message**: `feat(steps): add step-by-step application instructions for every service`
+
+### Progression Summary
+Added GovApplicationStep (title, description, estimatedTime) and populated 4 clear step-by-step application instructions for all 16 government services in service_category.dart.
+Created ApplicationStepsSection timeline widget with numbered circular badges, connector lines, and estimated-time pills.
+Integrated ApplicationStepsSection into ServiceDetailScreen below RequiredDocumentsSection and added unit and widget tests verifying the instructions render.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [33639ee] - 2026-12-31 15:10:06 IST
 
 - **Progression**: `8122714` --> `75b45b7` --> `33639ee`
