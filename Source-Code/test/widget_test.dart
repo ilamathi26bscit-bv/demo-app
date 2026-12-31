@@ -190,6 +190,15 @@ void main() {
     expect(find.text('4 steps'), findsOneWidget);
     expect(find.text('Verify Resident Profile'), findsOneWidget);
 
+    await tester.scrollUntilVisible(find.text('Online & Offline Process'), 250);
+    expect(find.text('Online & Offline Process'), findsOneWidget);
+    await tester.tap(find.text('Offline Mode'));
+    await tester.pump();
+    expect(
+      find.textContaining('Visit your nearest e-Sevai'),
+      findsOneWidget,
+    );
+
     await tester.scrollUntilVisible(
       find.text('Official Government Portal'),
       250,

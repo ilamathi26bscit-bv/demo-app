@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [commit-40] - 2026-12-31 15:27:48 IST
+
+- **Progression**: `62372f5` --> `7e49ba3` --> `commit-40`
+- **Old Commit Hash**: `62372f5` (changelog commit: `7e49ba3`)
+- **New Commit Hash**: `commit-40`
+- **Timestamp (IST)**: `2026-12-31 15:27:48 IST`
+- **Commit Message**: `feat(modes): add online and offline application process guide`
+
+### Progression Summary
+Created ApplicationModesCard widget with a segmented Online Mode / Offline Mode toggle explaining portal submission, OTP verification, digital payments, and e-Sevai/CSC/Taluk office counter procedures.
+Integrated ApplicationModesCard into ServiceDetailScreen for every government service and updated widget tests to verify switching between Online and Offline modes.
+Recorded as final app commit #40 so commit #41 is reserved for the release APK.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [62372f5] - 2026-12-31 15:27:02 IST
 
 - **Progression**: `c5b5642` --> `4810d79` --> `62372f5`
