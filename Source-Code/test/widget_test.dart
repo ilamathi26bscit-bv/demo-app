@@ -251,4 +251,18 @@ void main() {
     expect(find.text('Scheme Details'), findsOneWidget);
     expect(find.text('Scheme Highlights'), findsOneWidget);
   });
+
+  testWidgets('Track Application Status screen shows tracking timeline', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.scrollUntilVisible(find.text('Track Application Status'), 200);
+    await tester.tap(find.text('Track Application Status'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('In Review'), findsOneWidget);
+    expect(find.text('APP-2026-1042'), findsNothing);
+    expect(find.textContaining('APP-2026-1042'), findsOneWidget);
+    expect(find.text('Officer Review'), findsOneWidget);
+  });
 }

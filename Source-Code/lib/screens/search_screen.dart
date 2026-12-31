@@ -5,6 +5,7 @@ import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_badge.dart';
 import '../widgets/feeora_search_bar.dart';
+import 'application_status_screen.dart';
 import 'service_detail_screen.dart';
 
 enum _SearchScope { all, services, applications }
@@ -72,18 +73,11 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _showApplicationNotice(BuildContext context, ApplicationRecord app) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('${app.id} (${app.statusLabel}) — tracking view coming soon.'),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: FeeoraColors.navy,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      );
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ApplicationStatusScreen(initialApplicationId: app.id),
+      ),
+    );
   }
 
   @override

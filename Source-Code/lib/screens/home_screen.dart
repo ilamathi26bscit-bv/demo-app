@@ -9,6 +9,7 @@ import '../widgets/feeora_search_bar.dart';
 import '../widgets/home_hero_card.dart';
 import '../widgets/quick_action_tile.dart';
 import '../widgets/service_category_card.dart';
+import 'application_status_screen.dart';
 import 'category_services_screen.dart';
 import 'notifications_screen.dart';
 import 'scheme_detail_screen.dart';
@@ -65,6 +66,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => SchemeDetailScreen(scheme: scheme),
+      ),
+    );
+  }
+
+  void _openStatusTracker(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const ApplicationStatusScreen(),
       ),
     );
   }
@@ -275,6 +284,81 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 14),
+              Material(
+                color: isDark
+                    ? const Color(0xFF152A47)
+                    : FeeoraColors.surfaceTint,
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
+                  onTap: () => _openStatusTracker(context),
+                  borderRadius: BorderRadius.circular(18),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 13,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: isDark
+                            ? FeeoraColors.cardBorderDark
+                            : const Color(0xFFCBDDF7),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF1F3C66)
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            Icons.track_changes_rounded,
+                            color: isDark
+                                ? const Color(0xFF93C5FD)
+                                : FeeoraColors.primary,
+                            size: 21,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Track Application Status',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: titleColor,
+                                ),
+                              ),
+                              Text(
+                                'Check live progress with your application ID',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: subtitleColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right,
+                          color: isDark
+                              ? const Color(0xFF93C5FD)
+                              : FeeoraColors.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 22),
               Row(
