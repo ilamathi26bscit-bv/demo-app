@@ -14,6 +14,7 @@ import 'application_status_screen.dart';
 import 'category_services_screen.dart';
 import 'deadlines_screen.dart';
 import 'faq_screen.dart';
+import 'help_support_screen.dart';
 import 'notifications_screen.dart';
 import 'scheme_detail_screen.dart';
 import 'schemes_screen.dart';
@@ -93,6 +94,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const FaqScreen(),
+      ),
+    );
+  }
+
+  void _openHelpSupport(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const HelpSupportScreen(),
       ),
     );
   }
@@ -770,6 +779,67 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+              const SizedBox(height: 12),
+              Material(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
+                  onTap: () => _openHelpSupport(context),
+                  borderRadius: BorderRadius.circular(18),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: borderColor),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF1A3354)
+                                : FeeoraColors.surfaceTint,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            Icons.support_agent_rounded,
+                            color: isDark
+                                ? const Color(0xFF93C5FD)
+                                : FeeoraColors.primary,
+                            size: 21,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Need Assistance?',
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: titleColor,
+                                ),
+                              ),
+                              Text(
+                                'Open Help & Support to reach our help desk or send a query.',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: subtitleColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(Icons.chevron_right, color: subtitleColor),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ],
           );
         },

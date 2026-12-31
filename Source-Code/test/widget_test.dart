@@ -297,4 +297,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Feeora organizes government services'), findsOneWidget);
   });
+
+  testWidgets('Help & Support screen validates and submits a request', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Help & Support'));
+    await tester.pumpAndSettle();
+    expect(find.text('We are here to help'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Submit Request'), 250);
+    await tester.tap(find.text('Submit Request'));
+    await tester.pump();
+    expect(
+      find.text('Please describe your issue in at least 10 characters.'),
+      findsOneWidget,
+    );
+
+    await tester.enterText(
+      find.byType(TextField).last,
+      'My scholarship receipt did not download after applying.',
+    );
+    await tester.tap(find.text('Submit Request'));
+    await tester.pump();
+    expect(find.textContaining('Ticket ID: SUP-2026-'), findsOneWidget);
+  });
 }
