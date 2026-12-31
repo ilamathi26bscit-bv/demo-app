@@ -43,6 +43,7 @@ class _FeeoraAppState extends State<FeeoraApp> {
             body: IndexedStack(index: _selectedIndex, children: destinations),
             bottomNavigationBar: Container(
               decoration: BoxDecoration(
+                color: isDark ? FeeoraColors.surfaceDark : Colors.white,
                 border: Border(
                   top: BorderSide(
                     color: isDark
@@ -50,6 +51,15 @@ class _FeeoraAppState extends State<FeeoraApp> {
                         : FeeoraColors.cardBorderLight,
                   ),
                 ),
+                boxShadow: isDark
+                    ? const []
+                    : const [
+                        BoxShadow(
+                          color: Color(0x120B2545),
+                          blurRadius: 16,
+                          offset: Offset(0, -4),
+                        ),
+                      ],
               ),
               child: NavigationBar(
                 selectedIndex: _selectedIndex,

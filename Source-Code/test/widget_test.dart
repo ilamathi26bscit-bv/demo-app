@@ -31,4 +31,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Feeora Student Account'), findsOneWidget);
   });
+
+  testWidgets('Home summary cards navigate to Fees and History', (tester) async {
+    await tester.pumpWidget(const FeeoraApp());
+
+    expect(
+      find.text('Welcome back! Stay on top of upcoming dues and receipts.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('2 Pending'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Detailed fee breakdowns and payment checkout will be added here.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('4 Receipts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Library & Lab Fee'), findsWidgets);
+  });
 }

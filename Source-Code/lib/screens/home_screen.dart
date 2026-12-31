@@ -44,162 +44,223 @@ class HomeScreen extends StatelessWidget {
         isDark ? FeeoraColors.cardBorderDark : FeeoraColors.cardBorderLight;
 
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-        children: [
-          Row(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final horizontalPadding = constraints.maxWidth > 680
+              ? (constraints.maxWidth - 640) / 2
+              : 20.0;
+
+          return ListView(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              16,
+              horizontalPadding,
+              28,
+            ),
             children: [
-              const FeeoraLogo(size: 44),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Feeora',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.4,
-                        color: titleColor,
+              Row(
+                children: [
+                  const FeeoraLogo(size: 44),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Feeora',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.4,
+                            color: titleColor,
+                          ),
+                        ),
+                        Text(
+                          'Smart fee management',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                            color: subtitleColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  _HeaderIconButton(
+                    icon: Icons.notifications_outlined,
+                    tooltip: 'Notifications',
+                    showBadge: true,
+                    onTap: () => _showComingSoon(context, 'Fee reminders'),
+                  ),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message: 'Profile',
+                    child: InkWell(
+                      onTap: onOpenProfile,
+                      borderRadius: BorderRadius.circular(22),
+                      child: Container(
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? const Color(0xFF1A3354)
+                              : FeeoraColors.surfaceTint,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: borderColor),
+                        ),
+                        child: Icon(
+                          Icons.person_outline,
+                          size: 22,
+                          color: isDark
+                              ? const Color(0xFF93C5FD)
+                              : FeeoraColors.primary,
+                        ),
                       ),
                     ),
-                    Text(
-                      'Smart fee management',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w500,
-                        color: subtitleColor,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: borderColor),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF1A3354)
+                            : FeeoraColors.surfaceTint,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        Icons.waving_hand_outlined,
+                        size: 18,
+                        color: isDark
+                            ? const Color(0xFF93C5FD)
+                            : FeeoraColors.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Welcome back! Stay on top of upcoming dues and receipts.',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500,
+                          color: subtitleColor,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-              _HeaderIconButton(
-                icon: Icons.notifications_outlined,
-                tooltip: 'Notifications',
-                showBadge: true,
-                onTap: () => _showComingSoon(context, 'Fee reminders'),
+              const SizedBox(height: 18),
+              HomeHeroCard(
+                pendingAmount: '₹18,500',
+                paidAmount: '₹39,500',
+                totalAmount: '₹58,000',
+                nextDueDate: '15 Jan 2027',
+                progress: 0.68,
+                onPayNow: onOpenFees,
+                onViewReceipts: onOpenHistory,
               ),
-              const SizedBox(width: 8),
-              InkWell(
-                onTap: onOpenProfile,
-                borderRadius: BorderRadius.circular(22),
-                child: Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? const Color(0xFF1A3354)
-                        : FeeoraColors.surfaceTint,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: borderColor),
+              const SizedBox(height: 24),
+              Text(
+                'Quick Actions',
+                style: TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w800,
+                  color: titleColor,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: QuickActionTile(
+                      icon: Icons.account_balance_wallet_outlined,
+                      label: 'Pay Fees',
+                      onTap: onOpenFees,
+                    ),
                   ),
-                  child: Icon(
-                    Icons.person_outline,
-                    size: 22,
-                    color: isDark
-                        ? const Color(0xFF93C5FD)
-                        : FeeoraColors.primary,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: QuickActionTile(
+                      icon: Icons.qr_code_scanner,
+                      label: 'Scan QR',
+                      onTap: () => _showComingSoon(context, 'QR payment'),
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: QuickActionTile(
+                      icon: Icons.receipt_long_outlined,
+                      label: 'Receipts',
+                      onTap: onOpenHistory,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: QuickActionTile(
+                      icon: Icons.support_agent,
+                      label: 'Support',
+                      onTap: () => _showComingSoon(context, 'Help desk'),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          HomeHeroCard(
-            pendingAmount: '₹18,500',
-            paidAmount: '₹39,500',
-            totalAmount: '₹58,000',
-            nextDueDate: '15 Jan 2027',
-            onPayNow: onOpenFees,
-            onViewReceipts: onOpenHistory,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            'Quick Actions',
-            style: TextStyle(
-              fontSize: 16.5,
-              fontWeight: FontWeight.w800,
-              color: titleColor,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: QuickActionTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  label: 'Pay Fees',
-                  onTap: onOpenFees,
-                ),
+              const SizedBox(height: 22),
+              Row(
+                children: [
+                  Expanded(
+                    child: _SummaryMiniCard(
+                      icon: Icons.schedule,
+                      value: '2 Pending',
+                      label: 'Active invoices',
+                      accentColor: isDark
+                          ? const Color(0xFFFCD34D)
+                          : FeeoraColors.warning,
+                      accentBg: isDark
+                          ? const Color(0xFF3E2912)
+                          : FeeoraColors.warningSoft,
+                      cardColor: cardColor,
+                      borderColor: borderColor,
+                      titleColor: titleColor,
+                      subtitleColor: subtitleColor,
+                      onTap: onOpenFees,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _SummaryMiniCard(
+                      icon: Icons.check_circle,
+                      value: '4 Receipts',
+                      label: 'Paid this year',
+                      accentColor: isDark
+                          ? const Color(0xFF86EFAC)
+                          : FeeoraColors.success,
+                      accentBg: isDark
+                          ? const Color(0xFF143526)
+                          : FeeoraColors.successSoft,
+                      cardColor: cardColor,
+                      borderColor: borderColor,
+                      titleColor: titleColor,
+                      subtitleColor: subtitleColor,
+                      onTap: onOpenHistory,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: QuickActionTile(
-                  icon: Icons.qr_code_scanner,
-                  label: 'Scan QR',
-                  onTap: () => _showComingSoon(context, 'QR payment'),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: QuickActionTile(
-                  icon: Icons.receipt_long_outlined,
-                  label: 'Receipts',
-                  onTap: onOpenHistory,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: QuickActionTile(
-                  icon: Icons.support_agent,
-                  label: 'Support',
-                  onTap: () => _showComingSoon(context, 'Help desk'),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          Row(
-            children: [
-              Expanded(
-                child: _SummaryMiniCard(
-                  icon: Icons.schedule,
-                  value: '2 Pending',
-                  label: 'Active invoices',
-                  accentColor: isDark
-                      ? const Color(0xFFFCD34D)
-                      : FeeoraColors.warning,
-                  accentBg: isDark
-                      ? const Color(0xFF3E2912)
-                      : FeeoraColors.warningSoft,
-                  cardColor: cardColor,
-                  borderColor: borderColor,
-                  titleColor: titleColor,
-                  subtitleColor: subtitleColor,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _SummaryMiniCard(
-                  icon: Icons.check_circle,
-                  value: '4 Receipts',
-                  label: 'Paid this year',
-                  accentColor: isDark
-                      ? const Color(0xFF86EFAC)
-                      : FeeoraColors.success,
-                  accentBg: isDark
-                      ? const Color(0xFF143526)
-                      : FeeoraColors.successSoft,
-                  cardColor: cardColor,
-                  borderColor: borderColor,
-                  titleColor: titleColor,
-                  subtitleColor: subtitleColor,
-                ),
-              ),
-            ],
-          ),
           const SizedBox(height: 24),
           _SectionHeader(
             title: 'Upcoming Fees',
@@ -315,7 +376,9 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
@@ -395,6 +458,7 @@ class _SummaryMiniCard extends StatelessWidget {
     required this.borderColor,
     required this.titleColor,
     required this.subtitleColor,
+    this.onTap,
   });
 
   final IconData icon;
@@ -406,55 +470,63 @@ class _SummaryMiniCard extends StatelessWidget {
   final Color borderColor;
   final Color titleColor;
   final Color subtitleColor;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: cardColor,
+    return Material(
+      color: cardColor,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: borderColor),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: accentBg,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: accentColor, size: 20),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: borderColor),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                    color: titleColor,
-                  ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: accentBg,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    color: subtitleColor,
-                  ),
+                child: Icon(icon, color: accentColor, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      value,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: titleColor,
+                      ),
+                    ),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: subtitleColor,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

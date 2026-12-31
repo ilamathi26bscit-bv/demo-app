@@ -11,6 +11,8 @@ class HomeHeroCard extends StatefulWidget {
     required this.nextDueDate,
     required this.onPayNow,
     required this.onViewReceipts,
+    this.progress = 0.68,
+    this.academicYear = 'ACADEMIC YEAR 2026–27',
   });
 
   final String pendingAmount;
@@ -19,6 +21,8 @@ class HomeHeroCard extends StatefulWidget {
   final String nextDueDate;
   final VoidCallback onPayNow;
   final VoidCallback onViewReceipts;
+  final double progress;
+  final String academicYear;
 
   @override
   State<HomeHeroCard> createState() => _HomeHeroCardState();
@@ -29,6 +33,9 @@ class _HomeHeroCardState extends State<HomeHeroCard> {
 
   @override
   Widget build(BuildContext context) {
+    final clampedProgress = widget.progress.clamp(0.0, 1.0);
+    final percent = (clampedProgress * 100).round();
+
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -94,9 +101,9 @@ class _HomeHeroCardState extends State<HomeHeroCard> {
                           color: const Color(0x28FFFFFF),
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Text(
-                          'ACADEMIC YEAR 2026–27',
-                          style: TextStyle(
+                        child: Text(
+                          widget.academicYear,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
@@ -145,18 +152,19 @@ class _HomeHeroCardState extends State<HomeHeroCard> {
                   const SizedBox(height: 16),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: const LinearProgressIndicator(
-                      value: 0.68,
+                    child: LinearProgressIndicator(
+                      value: clampedProgress,
                       minHeight: 7,
-                      backgroundColor: Color(0x33FFFFFF),
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      backgroundColor: const Color(0x33FFFFFF),
+                      valueColor:
+                          const AlwaysStoppedAnimation<Color>(Colors.white),
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     _hideAmount
-                        ? '68% of annual fee completed'
-                        : '${widget.paidAmount} paid of ${widget.totalAmount} total (68%)',
+                        ? '$percent% of annual fee completed'
+                        : '${widget.paidAmount} paid of ${widget.totalAmount} total ($percent%)',
                     style: const TextStyle(
                       color: Color(0xE0FFFFFF),
                       fontSize: 12,
