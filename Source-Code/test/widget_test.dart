@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/models/application_deadline.dart';
 import 'package:rainwater_calculator/models/application_record.dart';
+import 'package:rainwater_calculator/models/faq_item.dart';
 import 'package:rainwater_calculator/models/government_scheme.dart';
 import 'package:rainwater_calculator/models/notification_alert.dart';
 import 'package:rainwater_calculator/models/service_category.dart';
@@ -280,5 +281,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Deadlines & Last Dates'), findsOneWidget);
     expect(find.textContaining('20 Jan 2027'), findsWidgets);
+  });
+
+  testWidgets('Support quick action opens FAQ section and expands answer', (
+    tester,
+  ) async {
+    expect(searchFaqs('free', category: 'Fees'), isNotEmpty);
+
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.tap(find.text('Support'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Frequently Asked Questions'), findsOneWidget);
+    await tester.tap(find.text(kFaqItems.first.question));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Feeora organizes government services'), findsOneWidget);
   });
 }

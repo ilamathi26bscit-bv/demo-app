@@ -13,6 +13,7 @@ import '../widgets/service_category_card.dart';
 import 'application_status_screen.dart';
 import 'category_services_screen.dart';
 import 'deadlines_screen.dart';
+import 'faq_screen.dart';
 import 'notifications_screen.dart';
 import 'scheme_detail_screen.dart';
 import 'schemes_screen.dart';
@@ -84,6 +85,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const DeadlinesScreen(),
+      ),
+    );
+  }
+
+  void _openFaq(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const FaqScreen(),
       ),
     );
   }
@@ -290,7 +299,7 @@ class HomeScreen extends StatelessWidget {
                     child: QuickActionTile(
                       icon: Icons.support_agent,
                       label: 'Support',
-                      onTap: () => _showComingSoon(context, 'Help desk'),
+                      onTap: () => _openFaq(context),
                     ),
                   ),
                 ],

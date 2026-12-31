@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/feeora_logo.dart';
+import 'faq_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -12,6 +13,9 @@ class ProfileScreen extends StatelessWidget {
     final titleColor = isDark ? Colors.white : FeeoraColors.navy;
     final subtitleColor =
         isDark ? FeeoraColors.textMutedDark : FeeoraColors.textMutedLight;
+    final cardColor = isDark ? FeeoraColors.surfaceDark : Colors.white;
+    final borderColor =
+        isDark ? FeeoraColors.cardBorderDark : FeeoraColors.cardBorderLight;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -49,6 +53,58 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Material(
+            color: cardColor,
+            borderRadius: BorderRadius.circular(18),
+            child: InkWell(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const FaqScreen()),
+              ),
+              borderRadius: BorderRadius.circular(18),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: borderColor),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.help_outline_rounded,
+                      color: isDark
+                          ? const Color(0xFF93C5FD)
+                          : FeeoraColors.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'FAQs & Help',
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w700,
+                              color: titleColor,
+                            ),
+                          ),
+                          Text(
+                            'Common questions about applications, fees, and documents',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: subtitleColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, color: subtitleColor),
+                  ],
+                ),
               ),
             ),
           ),
