@@ -371,4 +371,19 @@ void main() {
     expect(find.text('Ananya R'), findsOneWidget);
     expect(find.text('AR'), findsOneWidget);
   });
+
+  testWidgets('Application Dashboard displays metrics, details, and updates', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.scrollUntilVisible(find.text('Application Dashboard'), 200);
+    await tester.tap(find.text('Application Dashboard'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('APPLICATIONS OVERVIEW'), findsOneWidget);
+    expect(find.text('50% Approved'), findsOneWidget);
+    expect(find.text('Application Details'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Latest Updates'), 250);
+    expect(find.text('Latest Updates'), findsOneWidget);
+  });
 }
