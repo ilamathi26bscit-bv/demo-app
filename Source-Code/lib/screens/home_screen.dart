@@ -4,10 +4,12 @@ import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_list_tile.dart';
 import '../widgets/feeora_logo.dart';
+import '../widgets/feeora_search_bar.dart';
 import '../widgets/home_hero_card.dart';
 import '../widgets/quick_action_tile.dart';
 import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
+import 'search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -27,6 +29,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => CategoryServicesScreen(category: category),
+      ),
+    );
+  }
+
+  void _openSearch(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const SearchScreen(),
       ),
     );
   }
@@ -176,6 +186,12 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(height: 14),
+              FeeoraSearchBar(
+                readOnly: true,
+                hintText: 'Search government services or applications...',
+                onTap: () => _openSearch(context),
               ),
               const SizedBox(height: 18),
               HomeHeroCard(

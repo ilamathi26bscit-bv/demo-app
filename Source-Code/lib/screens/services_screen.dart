@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/application_record.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
+import '../widgets/feeora_search_bar.dart';
 import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
+import 'search_screen.dart';
 
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({super.key});
@@ -13,12 +16,28 @@ class ServicesScreen extends StatefulWidget {
 }
 
 class _ServicesScreenState extends State<ServicesScreen> {
+  final TextEditingController _searchController = TextEditingController();
   GovServiceCategoryId? _selectedCategory;
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   void _openCategory(BuildContext context, GovServiceCategory category) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => CategoryServicesScreen(category: category),
+      ),
+    );
+  }
+
+  void _openSearch(BuildContext context, String initialQuery) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SearchScreen(initialQuery: initialQuery),
       ),
     );
   }
@@ -32,6 +51,13 @@ class _ServicesScreenState extends State<ServicesScreen> {
     final cardColor = isDark ? FeeoraColors.surfaceDark : Colors.white;
     final borderColor =
         isDark ? FeeoraColors.cardBorderDark : FeeoraColors.cardBorderLight;
+
+    final isSearching = _query.trim().isNotEmpty;
+    final searchResults = isSearching
+        ? searchGovServices(_query, categoryFilter: _selectedCategory)
+        : const <GovServiceSearchResult>[];
+    final matchingApps =
+        isSearching ? searchApplications(_query) : const <ApplicationRecord>[];
 
     final visibleCategories = _selectedCategory == null
         ? kGovServiceCategories
@@ -55,6 +81,13 @@ class _ServicesScreenState extends State<ServicesScreen> {
               28,
             ),
             children: [
+              FeeoraSearchBar(
+                controller: _searchController,
+                hintText: 'Search services or applications...',
+                onChanged: (value) => setState(() => _query = value),
+                onClear: () => setState(() => _query = ''),
+              ),
+              const SizedBox(height: 16),
               Text(
                 'Browse by category',
                 style: TextStyle(
@@ -96,78 +129,260 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 ),
               ),
               const SizedBox(height: 18),
-              for (final category in visibleCategories) ...[
-                ServiceCategoryCard(
-                  category: category,
-                  onTap: () => _openCategory(context, category),
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
-                  decoration: BoxDecoration(
-                    color: cardColor,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: borderColor),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Popular in ${category.title}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: subtitleColor,
+              if (isSearching) ...[
+                if (matchingApps.isNotEmpty) ...[
+                  Material(
+                    color: isDark
+                        ? const Color(0xFF1A3354)
+                        : FeeoraColors.surfaceTint,
+                    borderRadius: BorderRadius.circular(16),
+                    child: InkWell(
+                      onTap: () => _openSearch(context, _query),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: borderColor),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.assignment_outlined,
+                              size: 20,
+                              color: isDark
+                                  ? const Color(0xFF93C5FD)
+                                  : FeeoraColors.primary,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                '${matchingApps.length} matching application${matchingApps.length == 1 ? '' : 's'} found',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: titleColor,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              'View',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: isDark
+                                    ? const Color(0xFF93C5FD)
+                                    : FeeoraColors.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 2),
+                            Icon(
+                              Icons.chevron_right,
+                              size: 17,
+                              color: isDark
+                                  ? const Color(0xFF93C5FD)
+                                  : FeeoraColors.primary,
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      for (final service in category.services.take(2))
-                        InkWell(
-                          onTap: () => _openCategory(context, category),
-                          borderRadius: BorderRadius.circular(10),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 6),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  service.icon,
-                                  size: 18,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                if (searchResults.isEmpty)
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: cardColor,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: borderColor),
+                    ),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.search_off_rounded,
+                          size: 32,
+                          color: isDark
+                              ? const Color(0xFF93C5FD)
+                              : FeeoraColors.primary,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'No matching services found',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: titleColor,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Try another keyword or clear the search filter.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: subtitleColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  for (final match in searchResults) ...[
+                    Material(
+                      color: cardColor,
+                      borderRadius: BorderRadius.circular(18),
+                      child: InkWell(
+                        onTap: () => _openCategory(context, match.category),
+                        borderRadius: BorderRadius.circular(18),
+                        child: Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: borderColor),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 44,
+                                height: 44,
+                                decoration: BoxDecoration(
                                   color: isDark
-                                      ? category.darkAccentColor
-                                      : category.accentColor,
+                                      ? match.category.darkAccentSoftColor
+                                      : match.category.accentSoftColor,
+                                  borderRadius: BorderRadius.circular(13),
                                 ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    service.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: titleColor,
+                                child: Icon(
+                                  match.service.icon,
+                                  size: 22,
+                                  color: isDark
+                                      ? match.category.darkAccentColor
+                                      : match.category.accentColor,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      match.service.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 14.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: titleColor,
+                                      ),
                                     ),
-                                  ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      '${match.category.title} • ${match.service.processingTime}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        color: subtitleColor,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                Text(
-                                  service.feeLabel,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                match.service.feeLabel,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? match.category.darkAccentColor
+                                      : match.category.accentColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+              ] else
+                for (final category in visibleCategories) ...[
+                  ServiceCategoryCard(
+                    category: category,
+                    onTap: () => _openCategory(context, category),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+                    decoration: BoxDecoration(
+                      color: cardColor,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: borderColor),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Popular in ${category.title}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: subtitleColor,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        for (final service in category.services.take(2))
+                          InkWell(
+                            onTap: () => _openCategory(context, category),
+                            borderRadius: BorderRadius.circular(10),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    service.icon,
+                                    size: 18,
                                     color: isDark
                                         ? category.darkAccentColor
                                         : category.accentColor,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      service.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: titleColor,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    service.feeLabel,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: isDark
+                                          ? category.darkAccentColor
+                                          : category.accentColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 18),
-              ],
+                  const SizedBox(height: 18),
+                ],
             ],
           );
         },

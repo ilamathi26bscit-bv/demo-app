@@ -53,6 +53,51 @@ class GovServiceCategory {
   final List<GovServiceItem> services;
 }
 
+class GovServiceSearchResult {
+  const GovServiceSearchResult({
+    required this.category,
+    required this.service,
+  });
+
+  final GovServiceCategory category;
+  final GovServiceItem service;
+}
+
+List<GovServiceSearchResult> searchGovServices(
+  String query, {
+  GovServiceCategoryId? categoryFilter,
+}) {
+  final normalized = query.trim().toLowerCase();
+  final results = <GovServiceSearchResult>[];
+
+  for (final category in kGovServiceCategories) {
+    if (categoryFilter != null && category.id != categoryFilter) {
+      continue;
+    }
+
+    final categoryMatches = normalized.isEmpty ||
+        category.title.toLowerCase().contains(normalized) ||
+        category.shortLabel.toLowerCase().contains(normalized) ||
+        category.description.toLowerCase().contains(normalized);
+
+    for (final service in category.services) {
+      if (categoryMatches ||
+          service.title.toLowerCase().contains(normalized) ||
+          service.subtitle.toLowerCase().contains(normalized) ||
+          service.feeLabel.toLowerCase().contains(normalized)) {
+        results.add(
+          GovServiceSearchResult(
+            category: category,
+            service: service,
+          ),
+        );
+      }
+    }
+  }
+
+  return results;
+}
+
 const List<GovServiceCategory> kGovServiceCategories = [
   GovServiceCategory(
     id: GovServiceCategoryId.education,

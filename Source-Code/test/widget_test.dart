@@ -2,6 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/models/application_record.dart';
+import 'package:rainwater_calculator/models/service_category.dart';
+import 'package:rainwater_calculator/widgets/feeora_search_bar.dart';
 import 'package:rainwater_calculator/widgets/service_category_card.dart';
 
 void main() {
@@ -75,5 +78,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Available Services'), findsOneWidget);
     expect(find.text('Nativity & Residence Proof'), findsOneWidget);
+  });
+
+  test('Search helpers filter government services and applications', () {
+    final incomeServices = searchGovServices('income');
+    expect(incomeServices, isNotEmpty);
+    expect(
+      incomeServices.any((item) => item.service.title == 'Income Certificate'),
+      isTrue,
+    );
+
+    final filteredByJobs = searchGovServices(
+      'income',
+      categoryFilter: GovServiceCategoryId.jobs,
+    );
+    expect(filteredByJobs, isEmpty);
+
+    final appById = searchApplications('APP-2026-0987');
+    expect(appById.length, 1);
+    expect(appById.first.title, 'Income Certificate');
+  });
+
+  testWidgets('Home search bar opens SearchScreen and finds matches', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+
+    await tester.tap(find.byType(FeeoraSearchBar));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Search Feeora'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Income');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Applications'), findsWidgets);
+    expect(find.textContaining('APP-2026-0987'), findsOneWidget);
+    expect(find.text('Income Certificate'), findsWidgets);
+
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Popular searches'), findsOneWidget);
   });
 }
