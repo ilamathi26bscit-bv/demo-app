@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/models/application_deadline.dart';
 import 'package:rainwater_calculator/models/application_record.dart';
 import 'package:rainwater_calculator/models/government_scheme.dart';
 import 'package:rainwater_calculator/models/notification_alert.dart';
@@ -264,5 +265,20 @@ void main() {
     expect(find.text('APP-2026-1042'), findsNothing);
     expect(find.textContaining('APP-2026-1042'), findsOneWidget);
     expect(find.text('Officer Review'), findsOneWidget);
+  });
+
+  testWidgets('Important Deadlines section opens DeadlinesScreen', (
+    tester,
+  ) async {
+    expect(kImportantDeadlines.length, greaterThanOrEqualTo(6));
+
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.scrollUntilVisible(find.text('Important Deadlines'), 250);
+    expect(find.text('Important Deadlines'), findsOneWidget);
+
+    await tester.tap(find.text('Last Date: 20 Jan 2027 • 20 days left'));
+    await tester.pumpAndSettle();
+    expect(find.text('Deadlines & Last Dates'), findsOneWidget);
+    expect(find.textContaining('20 Jan 2027'), findsWidgets);
   });
 }

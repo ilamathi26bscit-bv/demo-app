@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/application_deadline.dart';
 import '../models/government_scheme.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
@@ -11,6 +12,7 @@ import '../widgets/quick_action_tile.dart';
 import '../widgets/service_category_card.dart';
 import 'application_status_screen.dart';
 import 'category_services_screen.dart';
+import 'deadlines_screen.dart';
 import 'notifications_screen.dart';
 import 'scheme_detail_screen.dart';
 import 'schemes_screen.dart';
@@ -74,6 +76,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const ApplicationStatusScreen(),
+      ),
+    );
+  }
+
+  void _openDeadlines(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const DeadlinesScreen(),
       ),
     );
   }
@@ -462,6 +472,104 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
+              _SectionHeader(
+                title: 'Important Deadlines',
+                actionLabel: 'See all',
+                onAction: () => _openDeadlines(context),
+                titleColor: titleColor,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 12),
+              for (final dl in kImportantDeadlines.take(2)) ...[
+                Material(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    onTap: () => _openDeadlines(context),
+                    borderRadius: BorderRadius.circular(18),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: borderColor),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? const Color(0xFF3E2912)
+                                  : FeeoraColors.warningSoft,
+                              borderRadius: BorderRadius.circular(13),
+                            ),
+                            child: Icon(
+                              dl.icon,
+                              size: 22,
+                              color: isDark
+                                  ? const Color(0xFFFCD34D)
+                                  : FeeoraColors.warning,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  dl.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: titleColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Last Date: ${dl.lastDateLabel} • ${dl.daysLeftLabel}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: subtitleColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? const Color(0xFF3E2912)
+                                  : FeeoraColors.warningSoft,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              dl.urgencyLabel,
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                                color: isDark
+                                    ? const Color(0xFFFCD34D)
+                                    : FeeoraColors.warning,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+              const SizedBox(height: 14),
               _SectionHeader(
                 title: 'Government Schemes',
                 actionLabel: 'Explore',
