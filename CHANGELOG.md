@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3f96366] - 2026-12-31 15:24:55 IST
+
+- **Progression**: `627d5c6` --> `dfd7cae` --> `3f96366`
+- **Old Commit Hash**: `627d5c6` (changelog commit: `dfd7cae`)
+- **New Commit Hash**: `3f96366`
+- **Timestamp (IST)**: `2026-12-31 15:24:55 IST`
+- **Commit Message**: `feat(profile): add personal information management and edit profile screen`
+
+### Progression Summary
+Added UserProfile model, kProfileCategories, kDefaultUserProfile, initials helper, and email/phone validation helpers in user_profile.dart.
+Created EditProfileScreen allowing users to update full name, email, mobile number, date of birth, district, address, and applicant category with inline validation.
+Upgraded ProfileScreen with a blue-and-white avatar hero banner, Personal Information card, edit action button, and kept FAQs & Help and Help & Support shortcuts; added unit and widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [627d5c6] - 2026-12-31 15:23:46 IST
 
 - **Progression**: `0358f79` --> `04ff9cb` --> `627d5c6`
