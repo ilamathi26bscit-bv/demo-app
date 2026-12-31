@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [424e4c7] - 2026-12-31 15:16:34 IST
+
+- **Progression**: `cc9af93` --> `ae3ecf0` --> `424e4c7`
+- **Old Commit Hash**: `cc9af93` (changelog commit: `ae3ecf0`)
+- **New Commit Hash**: `424e4c7`
+- **Timestamp (IST)**: `2026-12-31 15:16:34 IST`
+- **Commit Message**: `feat(status): add application status tracking screen and timeline`
+
+### Progression Summary
+Extended ApplicationRecord in application_record.dart with ApplicationTrackingStep milestones, lastUpdated, and remarks across all sample applications.
+Created ApplicationStatusScreen with Application ID search, Approved/In Review/Pending count cards, status filter pills, and visual 4-stage tracking timelines.
+Wired HomeScreen (Track Application Status banner) and SearchScreen application results directly into ApplicationStatusScreen, plus widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [cc9af93] - 2026-12-31 15:15:54 IST
 
 - **Progression**: `6edb618` --> `2d99924` --> `cc9af93`
