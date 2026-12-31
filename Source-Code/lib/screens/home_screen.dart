@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/government_scheme.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_list_tile.dart';
@@ -10,6 +11,8 @@ import '../widgets/quick_action_tile.dart';
 import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
 import 'notifications_screen.dart';
+import 'scheme_detail_screen.dart';
+import 'schemes_screen.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -46,6 +49,22 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const NotificationsScreen(),
+      ),
+    );
+  }
+
+  void _openSchemes(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const SchemesScreen(),
+      ),
+    );
+  }
+
+  void _openSchemeDetail(BuildContext context, GovernmentScheme scheme) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SchemeDetailScreen(scheme: scheme),
       ),
     );
   }
@@ -359,6 +378,83 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
+              _SectionHeader(
+                title: 'Government Schemes',
+                actionLabel: 'Explore',
+                onAction: () => _openSchemes(context),
+                titleColor: titleColor,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 12),
+              for (final scheme in kGovernmentSchemes.take(2)) ...[
+                Material(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    onTap: () => _openSchemeDetail(context, scheme),
+                    borderRadius: BorderRadius.circular(18),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: borderColor),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? const Color(0xFF1A3354)
+                                  : FeeoraColors.surfaceTint,
+                              borderRadius: BorderRadius.circular(13),
+                            ),
+                            child: Icon(
+                              scheme.icon,
+                              size: 22,
+                              color: isDark
+                                  ? const Color(0xFF93C5FD)
+                                  : FeeoraColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  scheme.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: titleColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${scheme.benefitSummary} • Last date: ${scheme.deadline}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: subtitleColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(Icons.chevron_right, color: subtitleColor, size: 19),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+              const SizedBox(height: 14),
               _SectionHeader(
                 title: 'Upcoming Fees',
             actionLabel: 'See all',

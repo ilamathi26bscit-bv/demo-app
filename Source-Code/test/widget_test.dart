@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/models/application_record.dart';
+import 'package:rainwater_calculator/models/government_scheme.dart';
 import 'package:rainwater_calculator/models/notification_alert.dart';
 import 'package:rainwater_calculator/models/service_category.dart';
 import 'package:rainwater_calculator/widgets/feeora_search_bar.dart';
@@ -230,5 +231,24 @@ void main() {
     await tester.tap(find.text('Mark all read'));
     await tester.pump();
     expect(find.text('All caught up!'), findsOneWidget);
+  });
+
+  testWidgets('Government Schemes section opens SchemesScreen and details', (
+    tester,
+  ) async {
+    expect(kGovernmentSchemes.length, greaterThanOrEqualTo(5));
+
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.scrollUntilVisible(find.text('Government Schemes'), 250);
+    expect(find.text('Government Schemes'), findsOneWidget);
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Discover Key Schemes'), findsOneWidget);
+
+    await tester.tap(find.text('Post-Matric Scholarship Scheme'));
+    await tester.pumpAndSettle();
+    expect(find.text('Scheme Details'), findsOneWidget);
+    expect(find.text('Scheme Highlights'), findsOneWidget);
   });
 }
