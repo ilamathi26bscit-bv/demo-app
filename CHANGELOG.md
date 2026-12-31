@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b8ed0a0] - 2026-12-31 15:05:02 IST
+
+- **Progression**: `523710e` --> `8709e6e` --> `b8ed0a0`
+- **Old Commit Hash**: `523710e` (changelog commit: `8709e6e`)
+- **New Commit Hash**: `b8ed0a0`
+- **Timestamp (IST)**: `2026-12-31 15:05:02 IST`
+- **Commit Message**: `feat(search): add search bar for government services and applications`
+
+### Progression Summary
+Added a reusable FeeoraSearchBar widget along with searchGovServices and searchApplications helpers to filter both government services and submitted application records.
+Created ApplicationRecord model with sample Feeora application entries (APP-2026-1042, APP-2026-0987, APP-2026-1105, APP-2026-0912) and a dedicated SearchScreen with scope chips (All, Services, Applications), popular suggestions, and empty state.
+Integrated the search bar onto HomeScreen (opening SearchScreen) and ServicesScreen (live inline filtering with matching application banner), and added unit and widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [523710e] - 2026-12-31 15:00:36 IST
 
 - **Progression**: `56aa45d` --> `54f3ae1` --> `523710e`
