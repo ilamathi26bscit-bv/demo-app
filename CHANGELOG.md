@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0358f79] - 2026-12-31 15:21:44 IST
+
+- **Progression**: `7425fe1` --> `97919e1` --> `0358f79`
+- **Old Commit Hash**: `7425fe1` (changelog commit: `97919e1`)
+- **New Commit Hash**: `0358f79`
+- **Timestamp (IST)**: `2026-12-31 15:21:44 IST`
+- **Commit Message**: `feat(support): add Help & Support screen with contact channels and request form`
+
+### Progression Summary
+Created HelpSupportScreen with Toll-Free Helpline and Email Support contact cards, self-service shortcuts to FaqScreen and ApplicationStatusScreen, and an interactive Support Request form with validation and ticket ID confirmation.
+Wired Help & Support into ProfileScreen and added a Need Assistance? footer card on HomeScreen.
+Extended widget tests to verify form validation error handling and ticket ID generation on submission.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [7425fe1] - 2026-12-31 15:20:37 IST
 
 - **Progression**: `d48e93e` --> `d5c5da3` --> `7425fe1`
