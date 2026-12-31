@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c5b5642] - 2026-12-31 15:26:13 IST
+
+- **Progression**: `3f96366` --> `996ca8e` --> `c5b5642`
+- **Old Commit Hash**: `3f96366` (changelog commit: `996ca8e`)
+- **New Commit Hash**: `c5b5642`
+- **Timestamp (IST)**: `2026-12-31 15:26:13 IST`
+- **Commit Message**: `feat(dashboard): add application details and updates dashboard`
+
+### Progression Summary
+Created DashboardScreen displaying an overview hero banner with approval percentage bar, a 2x2 KPI metrics grid (Approved, Under Review, Pending Fee, Closing Soon), Application Details cards linking to the live tracker, Latest Updates from alerts, and Upcoming Deadlines.
+Wired an Application Dashboard entry card onto HomeScreen below Track Application Status.
+Added a widget test verifying KPI metrics, application details, and latest updates render properly.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [3f96366] - 2026-12-31 15:24:55 IST
 
 - **Progression**: `627d5c6` --> `dfd7cae` --> `3f96366`
