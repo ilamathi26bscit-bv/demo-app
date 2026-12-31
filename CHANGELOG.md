@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [33639ee] - 2026-12-31 15:10:06 IST
+
+- **Progression**: `8122714` --> `75b45b7` --> `33639ee`
+- **Old Commit Hash**: `8122714` (changelog commit: `75b45b7`)
+- **New Commit Hash**: `33639ee`
+- **Timestamp (IST)**: `2026-12-31 15:10:06 IST`
+- **Commit Message**: `feat(documents): add required document checklists for every application`
+
+### Progression Summary
+Added GovRequiredDocument (name, note, isMandatory) and populated 3-5 realistic required documents for all 16 government services in service_category.dart, and extended searchGovServices to match document names.
+Created interactive RequiredDocumentsSection widget with checkable tiles, Required/Optional badges, and a live readiness progress bar.
+Integrated RequiredDocumentsSection into ServiceDetailScreen, added document counts to CategoryServicesScreen tiles, and added unit and widget tests for the checklist.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [8122714] - 2026-12-31 15:08:17 IST
 
 - **Progression**: `94d9a3c` --> `1b5089b` --> `8122714`
