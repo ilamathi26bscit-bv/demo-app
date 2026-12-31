@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_badge.dart';
+import 'service_detail_screen.dart';
 
 class CategoryServicesScreen extends StatelessWidget {
   const CategoryServicesScreen({
@@ -13,160 +14,13 @@ class CategoryServicesScreen extends StatelessWidget {
   final GovServiceCategory category;
 
   void _onServiceTap(BuildContext context, GovServiceItem service) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final titleColor = isDark ? Colors.white : FeeoraColors.navy;
-    final subtitleColor =
-        isDark ? FeeoraColors.textMutedDark : FeeoraColors.textMutedLight;
-    final borderColor =
-        isDark ? FeeoraColors.cardBorderDark : FeeoraColors.cardBorderLight;
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: isDark ? FeeoraColors.surfaceDark : Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ServiceDetailScreen(
+          category: category,
+          service: service,
+        ),
       ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: borderColor,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? category.darkAccentSoftColor
-                            : category.accentSoftColor,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(
-                        service.icon,
-                        color: isDark
-                            ? category.darkAccentColor
-                            : category.accentColor,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            service.title,
-                            style: TextStyle(
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w800,
-                              color: titleColor,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${category.title} • ${service.processingTime}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: subtitleColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? FeeoraColors.scaffoldDark
-                        : FeeoraColors.scaffoldLight,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: borderColor),
-                  ),
-                  child: Column(
-                    children: [
-                      _FeeBreakdownRow(
-                        label: 'Application Fee',
-                        value: service.formattedFeeWithZero,
-                        labelColor: subtitleColor,
-                        valueColor: service.isFreeFee
-                            ? (isDark
-                                ? const Color(0xFF86EFAC)
-                                : FeeoraColors.success)
-                            : titleColor,
-                      ),
-                      const SizedBox(height: 8),
-                      _FeeBreakdownRow(
-                        label: 'Portal Convenience Fee',
-                        value: '₹0',
-                        labelColor: subtitleColor,
-                        valueColor: titleColor,
-                      ),
-                      Divider(height: 18, color: borderColor),
-                      _FeeBreakdownRow(
-                        label: 'Total Payable',
-                        value: service.formattedFeeWithZero,
-                        labelColor: titleColor,
-                        valueColor: isDark
-                            ? category.darkAccentColor
-                            : category.accentColor,
-                        bold: true,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () {
-                      Navigator.of(sheetContext).pop();
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              '${service.title} application flow coming soon.',
-                            ),
-                            behavior: SnackBarBehavior.floating,
-                            backgroundColor: FeeoraColors.navy,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                        );
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
-                        service.isFreeFee
-                            ? 'Proceed (Free Application)'
-                            : 'Proceed — Pay ${service.feeLabel}',
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 
@@ -474,6 +328,29 @@ class _GovServiceTile extends StatelessWidget {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 5),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.verified_outlined,
+                          size: 13,
+                          color: accent,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            'Age: ${service.eligibility.ageLimit} • ${service.eligibility.incomeLimit}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: accent,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -490,47 +367,6 @@ class _GovServiceTile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _FeeBreakdownRow extends StatelessWidget {
-  const _FeeBreakdownRow({
-    required this.label,
-    required this.value,
-    required this.labelColor,
-    required this.valueColor,
-    this.bold = false,
-  });
-
-  final String label;
-  final String value;
-  final Color labelColor;
-  final Color valueColor;
-  final bool bold;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: bold ? 14 : 13,
-            fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
-            color: labelColor,
-          ),
-        ),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: bold ? 15 : 13.5,
-            fontWeight: bold ? FontWeight.w800 : FontWeight.w700,
-            color: valueColor,
-          ),
-        ),
-      ],
     );
   }
 }

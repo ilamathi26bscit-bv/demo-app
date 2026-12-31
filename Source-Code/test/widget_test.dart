@@ -133,7 +133,19 @@ void main() {
     expect(kGovServiceCategories[1].feeRangeLabel, '₹60 – ₹100');
   });
 
-  testWidgets('Category detail screen displays fees and fee breakdown sheet', (
+  test('Every government application has detailed eligibility criteria', () {
+    for (final category in kGovServiceCategories) {
+      for (final service in category.services) {
+        final eligibility = service.eligibility;
+        expect(eligibility.targetGroup, isNotEmpty);
+        expect(eligibility.ageLimit, isNotEmpty);
+        expect(eligibility.incomeLimit, isNotEmpty);
+        expect(eligibility.criteria.length, greaterThanOrEqualTo(3));
+      }
+    }
+  });
+
+  testWidgets('Category detail screen opens fee and eligibility details', (
     tester,
   ) async {
     await tester.pumpWidget(const FeeoraApp());
@@ -153,5 +165,8 @@ void main() {
 
     expect(find.text('Portal Convenience Fee'), findsOneWidget);
     expect(find.text('Total Payable'), findsOneWidget);
+    expect(find.text('Eligibility Criteria'), findsOneWidget);
+    expect(find.text('Who can apply'), findsOneWidget);
+    expect(find.text('Detailed Conditions'), findsOneWidget);
   });
 }

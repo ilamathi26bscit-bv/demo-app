@@ -8,6 +8,7 @@ import '../widgets/feeora_search_bar.dart';
 import '../widgets/service_category_card.dart';
 import 'category_services_screen.dart';
 import 'search_screen.dart';
+import 'service_detail_screen.dart';
 
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({super.key});
@@ -39,6 +40,21 @@ class _ServicesScreenState extends State<ServicesScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => SearchScreen(initialQuery: initialQuery),
+      ),
+    );
+  }
+
+  void _openService(
+    BuildContext context,
+    GovServiceCategory category,
+    GovServiceItem service,
+  ) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ServiceDetailScreen(
+          category: category,
+          service: service,
+        ),
       ),
     );
   }
@@ -238,7 +254,11 @@ class _ServicesScreenState extends State<ServicesScreen> {
                       color: cardColor,
                       borderRadius: BorderRadius.circular(18),
                       child: InkWell(
-                        onTap: () => _openCategory(context, match.category),
+                        onTap: () => _openService(
+                          context,
+                          match.category,
+                          match.service,
+                        ),
                         borderRadius: BorderRadius.circular(18),
                         child: Container(
                           padding: const EdgeInsets.all(14),

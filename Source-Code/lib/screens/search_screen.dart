@@ -5,7 +5,7 @@ import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_badge.dart';
 import '../widgets/feeora_search_bar.dart';
-import 'category_services_screen.dart';
+import 'service_detail_screen.dart';
 
 enum _SearchScope { all, services, applications }
 
@@ -60,10 +60,13 @@ class _SearchScreenState extends State<SearchScreen> {
     setState(() => _query = '');
   }
 
-  void _openCategory(BuildContext context, GovServiceCategory category) {
+  void _openService(BuildContext context, GovServiceSearchResult match) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => CategoryServicesScreen(category: category),
+        builder: (_) => ServiceDetailScreen(
+          category: match.category,
+          service: match.service,
+        ),
       ),
     );
   }
@@ -279,7 +282,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     titleColor: titleColor,
                     subtitleColor: subtitleColor,
                     isDark: isDark,
-                    onTap: () => _openCategory(context, match.category),
+                    onTap: () => _openService(context, match),
                   ),
                   const SizedBox(height: 10),
                 ],
