@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../widgets/application_steps_section.dart';
 import '../widgets/eligibility_section.dart';
 import '../widgets/fee_badge.dart';
+import '../widgets/official_portal_card.dart';
 import '../widgets/required_documents_section.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
@@ -244,6 +245,15 @@ class ServiceDetailScreen extends StatelessWidget {
               const SizedBox(height: 18),
               ApplicationStepsSection(
                 steps: service.applicationSteps,
+                accentColor: category.accentColor,
+                accentSoftColor: category.accentSoftColor,
+                darkAccentColor: category.darkAccentColor,
+                darkAccentSoftColor: category.darkAccentSoftColor,
+              ),
+              const SizedBox(height: 18),
+              OfficialPortalCard(
+                portalName: service.officialPortalName,
+                officialUrl: service.officialUrl,
                 accentColor: category.accentColor,
                 accentSoftColor: category.accentSoftColor,
                 darkAccentColor: category.darkAccentColor,

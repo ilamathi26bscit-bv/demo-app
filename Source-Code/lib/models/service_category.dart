@@ -47,30 +47,6 @@ class GovApplicationStep {
   final String? estimatedTime;
 }
 
-class GovRequiredDocument {
-  const GovRequiredDocument({
-    required this.name,
-    required this.note,
-    this.isMandatory = true,
-  });
-
-  final String name;
-  final String note;
-  final bool isMandatory;
-}
-
-class GovApplicationStep {
-  const GovApplicationStep({
-    required this.title,
-    required this.description,
-    this.estimatedTime,
-  });
-
-  final String title;
-  final String description;
-  final String? estimatedTime;
-}
-
 class GovServiceItem {
   const GovServiceItem({
     required this.id,
@@ -85,6 +61,8 @@ class GovServiceItem {
     required this.applicationSteps,
     required this.requiredDocuments,
     required this.applicationSteps,
+    required this.officialPortalName,
+    required this.officialUrl,
   });
 
   final String id;
@@ -97,6 +75,8 @@ class GovServiceItem {
   final GovEligibilityDetails eligibility;
   final List<GovRequiredDocument> requiredDocuments;
   final List<GovApplicationStep> applicationSteps;
+  final String officialPortalName;
+  final String officialUrl;
   final List<GovRequiredDocument> requiredDocuments;
   final List<GovApplicationStep> applicationSteps;
 
@@ -289,51 +269,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '10–15 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card',
-            note: 'Front and back scan for identity and e-KYC (PDF/JPG).',
-          ),
-          GovRequiredDocument(
-            name: 'Income Certificate',
-            note: 'Issued by Tahsildar within the last 12 months.',
-          ),
-          GovRequiredDocument(
-            name: 'Previous Mark Sheet',
-            note: 'Latest qualifying exam pass certificate or mark statement.',
-          ),
-          GovRequiredDocument(
-            name: 'Bank Passbook Copy',
-            note: 'First page showing account number, IFSC, and student name.',
-          ),
-          GovRequiredDocument(
-            name: 'Bonafide Certificate',
-            note: 'Current-year enrollment proof from school or college.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Register on Scholarship Portal',
-            description: 'Create an account with your Aadhaar-linked mobile number and verify via OTP.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Enter Academic & Bank Details',
-            description: 'Fill institution code, course year, previous exam score, and personal bank IFSC.',
-            estimatedTime: '5 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Required Documents',
-            description: 'Attach clear PDF/JPG scans of Aadhaar, income certificate, mark sheet, and passbook.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Institution Verification & Tracking',
-            description: 'Submit the form (Free) and save your application ID while your college approves it.',
-            estimatedTime: '10–15 days',
-          ),
-        ],
+        officialPortalName: 'National Scholarship Portal (NSP)',
+        officialUrl: 'https://scholarships.gov.in',
       ),
       GovServiceItem(
         id: 'edu_exam_fee',
@@ -394,47 +331,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: 'Instant',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Student ID / Roll Number',
-            note: 'Current semester college or board registration card.',
-          ),
-          GovRequiredDocument(
-            name: 'Exam Application Form',
-            note: 'Filled subject list approved by department head.',
-          ),
-          GovRequiredDocument(
-            name: 'Passport-Size Photograph',
-            note: 'Recent clear photo on plain light background (JPG).',
-          ),
-          GovRequiredDocument(
-            name: 'Fee Concession Proof',
-            note: 'Required only if claiming category or merit waiver.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Sign In with Roll Number',
-            description: 'Open the exam portal and enter your university registration ID and date of birth.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Select Subjects & Verify Details',
-            description: 'Confirm your registered papers, photo, and exam center preference.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Pay Examination Fee',
-            description: 'Complete the ₹450 fee payment using UPI, net banking, or debit card.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Download Confirmation Receipt',
-            description: 'Save the stamped payment receipt for hall ticket issuance.',
-            estimatedTime: 'Instant',
-          ),
-        ],
+        officialPortalName: 'National Government Services Portal',
+        officialUrl: 'https://services.india.gov.in',
       ),
       GovServiceItem(
         id: 'edu_hall_ticket',
@@ -490,42 +388,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '2–3 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Institution ID Card',
-            note: 'Clear copy of active student identity card.',
-          ),
-          GovRequiredDocument(
-            name: 'Last Fee Receipt',
-            note: 'Proof of cleared tuition or exam registration dues.',
-          ),
-          GovRequiredDocument(
-            name: 'Passport-Size Photograph',
-            note: 'Recent color photograph for hall ticket printing.',
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Choose Document Type',
-            description: 'Select either Bonafide Certificate or Hall Ticket download request.',
-            estimatedTime: '1 min',
-          ),
-          GovApplicationStep(
-            title: 'Upload Student ID & Receipt',
-            description: 'Attach your ID card, latest fee receipt, and passport-size photograph.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Pay Processing Fee',
-            description: 'Pay the ₹50 digital verification fee online and note the reference number.',
-            estimatedTime: '1 min',
-          ),
-          GovApplicationStep(
-            title: 'Download Verified Copy',
-            description: 'Receive an SMS alert once approved and download the signed PDF.',
-            estimatedTime: '2–3 days',
-          ),
-        ],
+        officialPortalName: 'DigiLocker & Education Services',
+        officialUrl: 'https://www.digilocker.gov.in',
       ),
       GovServiceItem(
         id: 'edu_transfer',
@@ -586,47 +450,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '5–7 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Transfer Certificate (TC)',
-            note: 'Issued by the last attended school, board, or university.',
-          ),
-          GovRequiredDocument(
-            name: 'Consolidated Mark Sheet',
-            note: 'Certified scan of final semester or board mark statement.',
-          ),
-          GovRequiredDocument(
-            name: 'Aadhaar Card / Passport',
-            note: 'Government identity proof matching academic name.',
-          ),
-          GovRequiredDocument(
-            name: 'Course Syllabus Copy',
-            note: 'Helpful for equivalence checks across different universities.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Fill Previous & Target Board Details',
-            description: 'Enter both issuing university and destination institution details accurately.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload TC & Mark Sheets',
-            description: 'Upload scans of your transfer certificate, mark sheet, and ID proof.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Submit ₹200 Application Fee',
-            description: 'Pay the official migration processing fee and download the receipt.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Track Verification & Download',
-            description: 'Track board review online and download the digitally signed certificate.',
-            estimatedTime: '5–7 days',
-          ),
-        ],
+        officialPortalName: 'Ministry of Education Portal',
+        officialUrl: 'https://www.education.gov.in',
       ),
     ],
   ),
@@ -699,46 +524,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '5–7 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card',
-            note: 'Identity proof of applicant (or parent for minor applicants).',
-          ),
-          GovRequiredDocument(
-            name: 'Ration / Smart Card',
-            note: 'Family address and household member verification proof.',
-          ),
-          GovRequiredDocument(
-            name: 'Salary Slip / Income Self-Declaration',
-            note: 'Latest 3 months payslip, ITR, or signed annual declaration.',
-          ),
-          GovRequiredDocument(
-            name: 'Passport-Size Photograph',
-            note: 'Recent digital photograph for certificate printing.',
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Verify Resident Profile',
-            description: 'Sign in with your Citizen Portal ID and verify your district and taluk address.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Enter Family Income Details',
-            description: 'List each earning family member and declared annual income source.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Proof & Pay ₹60',
-            description: 'Attach Aadhaar, ration card, payslip or self-declaration, then pay ₹60.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Download Revenue Certificate',
-            description: 'After VAO/RI verification, download your QR-signed Income Certificate.',
-            estimatedTime: '5–7 days',
-          ),
-        ],
+        officialPortalName: 'e-District Revenue Services (TN e-Sevai)',
+        officialUrl: 'https://www.tnesevai.tn.gov.in',
       ),
       GovServiceItem(
         id: 'cert_community',
@@ -799,47 +586,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '7–10 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card',
-            note: 'Valid identity proof of the applicant or parent.',
-          ),
-          GovRequiredDocument(
-            name: 'Parent Community Certificate',
-            note: 'Copy of father, mother, or sibling certificate for lineage proof.',
-          ),
-          GovRequiredDocument(
-            name: 'Ration Card / Address Proof',
-            note: 'Local residential proof matching revenue jurisdiction.',
-          ),
-          GovRequiredDocument(
-            name: 'School Transfer Certificate (TC)',
-            note: 'Optional supporting record showing community entry.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Open Community Certificate Form',
-            description: 'Log in and select your taluk and revenue village under Certificates.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Attach Lineage & ID Proof',
-            description: 'Upload Aadhaar, parent community certificate, and address proof.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Pay ₹60 Fee & Submit',
-            description: 'Complete payment online and save the acknowledgement slip.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Field Review & Download',
-            description: 'Track officer verification and download your signed digital certificate.',
-            estimatedTime: '7–10 days',
-          ),
-        ],
+        officialPortalName: 'e-District Revenue Services (TN e-Sevai)',
+        officialUrl: 'https://www.tnesevai.tn.gov.in',
       ),
       GovServiceItem(
         id: 'cert_birth',
@@ -900,47 +648,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '1–3 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Hospital Discharge / Medical Slip',
-            note: 'Event confirmation document issued by hospital or doctor.',
-          ),
-          GovRequiredDocument(
-            name: 'Parent / Informant ID Proof',
-            note: 'Aadhaar card, passport, or voter ID of applicant.',
-          ),
-          GovRequiredDocument(
-            name: 'Address Proof',
-            note: 'Utility bill or ration card showing registered address.',
-          ),
-          GovRequiredDocument(
-            name: 'Affidavit for Late Entry',
-            note: 'Only needed if registration exceeded 21 days.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Search Civil Registration Record',
-            description: 'Enter the date of event, hospital or municipality, and parent names.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Confirm Record & Upload ID',
-            description: 'Match the found record and attach informant ID and address proof.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Pay ₹100 Extract Fee',
-            description: 'Pay online to generate your digitally verified copy request.',
-            estimatedTime: '1 min',
-          ),
-          GovApplicationStep(
-            title: 'Download Digital Extract',
-            description: 'Download the QR-verifiable PDF once released by the registrar.',
-            estimatedTime: '1–3 days',
-          ),
-        ],
+        officialPortalName: 'Civil Registration System (CRS)',
+        officialUrl: 'https://crsorgi.gov.in',
       ),
       GovServiceItem(
         id: 'cert_nativity',
@@ -1000,46 +709,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '5–7 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card',
-            note: 'Identity and current address verification.',
-          ),
-          GovRequiredDocument(
-            name: '5-Year Residence Proof',
-            note: 'Ration card, voter ID, property tax, or electricity bills.',
-          ),
-          GovRequiredDocument(
-            name: 'Birth Certificate / School TC',
-            note: 'Confirms place of birth or long-term schooling in the state.',
-          ),
-          GovRequiredDocument(
-            name: 'Passport-Size Photograph',
-            note: 'Recent clear color photograph (JPG/PNG).',
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Fill Residency Duration Details',
-            description: 'Enter your current address, district, and continuous years of stay.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Residence Proofs',
-            description: 'Attach Aadhaar, 5-year address proof, TC/birth copy, and photograph.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Pay ₹60 Fee Online',
-            description: 'Confirm declaration and pay the official application fee.',
-            estimatedTime: '1 min',
-          ),
-          GovApplicationStep(
-            title: 'Track & Download Certificate',
-            description: 'Check Tahsildar verification status and save your digital certificate.',
-            estimatedTime: '5–7 days',
-          ),
-        ],
+        officialPortalName: 'e-District Domicile & Nativity Portal',
+        officialUrl: 'https://www.tnesevai.tn.gov.in',
       ),
     ],
   ),
@@ -1114,47 +785,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: 'Instant',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Educational Qualification Certificates',
-            note: 'SSLC, HSC, diploma, or degree certificates per post norm.',
-          ),
-          GovRequiredDocument(
-            name: 'Aadhaar / Government Photo ID',
-            note: 'Used for identity matching at exam center.',
-          ),
-          GovRequiredDocument(
-            name: 'Photograph & Signature Scan',
-            note: 'Passport photo and clear ink signature on white sheet.',
-          ),
-          GovRequiredDocument(
-            name: 'Community / PwD Certificate',
-            note: 'Required only if claiming age or fee relaxation.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Complete One-Time Registration',
-            description: 'Create or sign in to your OTR profile using verified mobile and email.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Choose Recruitment Notification',
-            description: 'Select the open post, confirm eligibility, and choose exam center.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Photo, Signature & Docs',
-            description: 'Attach properly sized photo, signature scan, and qualification records.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Pay ₹150 & Save Application',
-            description: 'Submit the exam fee online and print your final application PDF.',
-            estimatedTime: 'Instant',
-          ),
-        ],
+        officialPortalName: 'National Career Service (NCS)',
+        officialUrl: 'https://www.ncs.gov.in',
       ),
       GovServiceItem(
         id: 'job_employment',
@@ -1211,43 +843,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '2–3 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card & Address Proof',
-            note: 'Verifies district employment exchange jurisdiction.',
-          ),
-          GovRequiredDocument(
-            name: 'SSLC / Highest Mark Sheet',
-            note: 'Qualification record used for seniority registration.',
-          ),
-          GovRequiredDocument(
-            name: 'Community Certificate',
-            note: 'Recorded for priority roster eligibility.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Create Candidate Account',
-            description: 'Sign up on the Employment Exchange portal with your district zone.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Enter Qualification History',
-            description: 'Add SSLC, HSC, diploma, or degree marks and pass year carefully.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Verification Scans',
-            description: 'Attach Aadhaar, address proof, and latest mark sheet copies.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Download Registration Card',
-            description: 'Receive your free seniority registration ID once approved.',
-            estimatedTime: '2–3 days',
-          ),
-        ],
+        officialPortalName: 'Employment Exchange Portal (TN Velaivaaippu)',
+        officialUrl: 'https://tnvelaivaaippu.gov.in',
       ),
       GovServiceItem(
         id: 'job_skill',
@@ -1304,43 +901,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '3–5 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card',
-            note: 'Required for attendance tracking and certification.',
-          ),
-          GovRequiredDocument(
-            name: 'Educational Certificate',
-            note: 'Latest school or college completion mark sheet.',
-          ),
-          GovRequiredDocument(
-            name: 'Bank Account Details',
-            note: 'For stipend transfers where applicable.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Pick Trade & Training Center',
-            description: 'Browse nearby accredited centers and select your preferred course.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Submit Candidate Details',
-            description: 'Enter contact, education level, and Aadhaar details on the enrollment form.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Supporting Documents',
-            description: 'Attach Aadhaar, latest mark sheet, and optional bank passbook copy.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Confirm Batch Seat',
-            description: 'Receive SMS batch schedule and attend orientation at the selected center.',
-            estimatedTime: '3–5 days',
-          ),
-        ],
+        officialPortalName: 'Skill India Digital Hub',
+        officialUrl: 'https://www.skillindiadigital.gov.in',
       ),
       GovServiceItem(
         id: 'job_admit',
@@ -1401,47 +963,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '1–2 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Written Exam Call Letter / Hall Ticket',
-            note: 'Download from portal with registration number.',
-          ),
-          GovRequiredDocument(
-            name: 'Original Educational Certificates',
-            note: 'All mark sheets and degree certificates in chronological order.',
-          ),
-          GovRequiredDocument(
-            name: 'Valid Photo ID Proof',
-            note: 'Aadhaar card, PAN, voter ID, or driving licence.',
-          ),
-          GovRequiredDocument(
-            name: 'Experience Certificate / NOC',
-            note: 'Required for employed candidates or experience-based posts.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Log In with Registration ID',
-            description: 'Enter your exam roll number and date of birth to confirm shortlist status.',
-            estimatedTime: '1 min',
-          ),
-          GovApplicationStep(
-            title: 'Pre-Upload Original Scans',
-            description: 'Upload clear scans of all required certificates before your slot date.',
-            estimatedTime: '5 mins',
-          ),
-          GovApplicationStep(
-            title: 'Download Interview Call Letter',
-            description: 'Check venue, reporting time, and print the official verification memo.',
-            estimatedTime: '1 min',
-          ),
-          GovApplicationStep(
-            title: 'Attend Document Verification',
-            description: 'Bring originals and one photocopy set for final scrutiny.',
-            estimatedTime: '1–2 days',
-          ),
-        ],
+        officialPortalName: 'TNPSC Recruitment Portal',
+        officialUrl: 'https://www.tnpsc.gov.in',
       ),
     ],
   ),
@@ -1515,46 +1038,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '15–20 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card & Age Proof',
-            note: 'Voter ID, birth certificate, or Aadhaar confirming 60+ age.',
-          ),
-          GovRequiredDocument(
-            name: 'Income / BPL Certificate',
-            note: 'Issued by revenue authority confirming household eligibility.',
-          ),
-          GovRequiredDocument(
-            name: 'Bank Passbook Copy',
-            note: 'Active Aadhaar-linked account for monthly DBT credit.',
-          ),
-          GovRequiredDocument(
-            name: 'Ration Card',
-            note: 'Confirms state residency and family unit details.',
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Select Social Pension Scheme',
-            description: 'Open Welfare Schemes and pick Old Age Pension enrollment.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Enter Age & Bank Details',
-            description: 'Provide Aadhaar-linked bank details and residential taluk info.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Proof Documents',
-            description: 'Attach age proof, BPL/income certificate, passbook, and ration card.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Officer Verification & DBT Start',
-            description: 'After field verification, monthly pension credits start automatically.',
-            estimatedTime: '15–20 days',
-          ),
-        ],
+        officialPortalName: 'National Social Assistance Programme (NSAP)',
+        officialUrl: 'https://nsap.nic.in',
       ),
       GovServiceItem(
         id: 'wel_health',
@@ -1610,42 +1095,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '7–10 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Ration / Family Smart Card',
-            note: 'Shows all eligible family members covered under the card.',
-          ),
-          GovRequiredDocument(
-            name: 'Aadhaar Cards of Members',
-            note: 'Required for individual e-KYC verification.',
-          ),
-          GovRequiredDocument(
-            name: 'Income Certificate',
-            note: 'Valid annual household income proof within scheme cap.',
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Check Family Eligibility',
-            description: 'Enter your ration card number to confirm eligible family members.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Complete Aadhaar e-KYC',
-            description: 'Verify each family member using OTP-based Aadhaar confirmation.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Income & Card Copy',
-            description: 'Attach your income certificate and smart card scan.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Download Digital Health Card',
-            description: 'Save or print the QR health card once approved for cashless care.',
-            estimatedTime: '7–10 days',
-          ),
-        ],
+        officialPortalName: 'Ayushman Bharat — PM-JAY Portal',
+        officialUrl: 'https://pmjay.gov.in',
       ),
       GovServiceItem(
         id: 'wel_housing',
@@ -1705,46 +1156,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '20–30 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Card & Ration Card',
-            note: 'Identity and household verification for applicant family.',
-          ),
-          GovRequiredDocument(
-            name: 'Income Certificate',
-            note: 'Proof of EWS or LIG annual income category.',
-          ),
-          GovRequiredDocument(
-            name: 'Land Title / Patta Document',
-            note: 'Clear ownership or allotment record for proposed house site.',
-          ),
-          GovRequiredDocument(
-            name: 'Bank Passbook Copy',
-            note: 'For direct installment transfers into beneficiary account.',
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Verify Household & Land Status',
-            description: 'Confirm your family qualifies under EWS/LIG and provide plot details.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Title & Income Proofs',
-            description: 'Attach Aadhaar, ration card, income certificate, patta, and passbook.',
-            estimatedTime: '5 mins',
-          ),
-          GovApplicationStep(
-            title: 'Submit for Site Inspection',
-            description: 'Submit the free application and keep the inspection reference ID.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Approval & Installment Release',
-            description: 'After geo-tagged inspection, subsidy installments release to your bank.',
-            estimatedTime: '20–30 days',
-          ),
-        ],
+        officialPortalName: 'Pradhan Mantri Awas Yojana (PMAY)',
+        officialUrl: 'https://pmaymis.gov.in',
       ),
       GovServiceItem(
         id: 'wel_ration',
@@ -1805,47 +1218,8 @@ const List<GovServiceCategory> kGovServiceCategories = [
             estimatedTime: '7–12 days',
           ),
         ],
-        requiredDocuments: [
-          GovRequiredDocument(
-            name: 'Aadhaar Cards of All Members',
-            note: 'Identity and deduplication check across state records.',
-          ),
-          GovRequiredDocument(
-            name: 'Address Proof',
-            note: 'Electricity bill, rental agreement, or property tax receipt.',
-          ),
-          GovRequiredDocument(
-            name: 'Head of Family Photograph',
-            note: 'Recent passport-size color photo for smart card printing.',
-          ),
-          GovRequiredDocument(
-            name: 'Birth / Marriage Certificate',
-            note: 'Needed when adding newborn children or newly married spouse.',
-            isMandatory: false,
-          ),
-        ],
-        applicationSteps: [
-          GovApplicationStep(
-            title: 'Choose New Card or Update',
-            description: 'Select new smart card request, member addition, or address correction.',
-            estimatedTime: '2 mins',
-          ),
-          GovApplicationStep(
-            title: 'Enter Family Member Details',
-            description: 'Add each member’s name, relationship, and Aadhaar number accurately.',
-            estimatedTime: '4 mins',
-          ),
-          GovApplicationStep(
-            title: 'Upload Proof & Pay ₹25',
-            description: 'Attach address proof, photo, and certificates, then pay the ₹25 card fee.',
-            estimatedTime: '3 mins',
-          ),
-          GovApplicationStep(
-            title: 'Track & Receive Smart Card',
-            description: 'Monitor approval online and collect or download your updated card.',
-            estimatedTime: '7–12 days',
-          ),
-        ],
+        officialPortalName: 'Public Distribution System (TNPDS)',
+        officialUrl: 'https://www.tnpds.gov.in',
       ),
     ],
   ),

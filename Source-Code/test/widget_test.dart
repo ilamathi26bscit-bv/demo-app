@@ -188,6 +188,14 @@ void main() {
     expect(find.text('How to Apply'), findsOneWidget);
     expect(find.text('4 steps'), findsOneWidget);
     expect(find.text('Verify Resident Profile'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Official Government Portal'),
+      250,
+    );
+    expect(find.text('Official Government Portal'), findsOneWidget);
+    expect(find.text('https://www.tnesevai.tn.gov.in'), findsOneWidget);
+    expect(find.text('Copy Official Link'), findsOneWidget);
   });
 
   test('Every government application lists required documents', () {
@@ -324,5 +332,14 @@ void main() {
     await tester.tap(find.text('Submit Request'));
     await tester.pump();
     expect(find.textContaining('Ticket ID: SUP-2026-'), findsOneWidget);
+  });
+
+  test('Every government service includes an official https portal link', () {
+    for (final category in kGovServiceCategories) {
+      for (final service in category.services) {
+        expect(service.officialPortalName, isNotEmpty);
+        expect(service.officialUrl, startsWith('https://'));
+      }
+    }
   });
 }
