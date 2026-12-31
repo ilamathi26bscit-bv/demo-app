@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6edb618] - 2026-12-31 15:15:10 IST
+
+- **Progression**: `d873374` --> `6b4cc75` --> `6edb618`
+- **Old Commit Hash**: `d873374` (changelog commit: `6b4cc75`)
+- **New Commit Hash**: `6edb618`
+- **Timestamp (IST)**: `2026-12-31 15:15:10 IST`
+- **Commit Message**: `feat(notifications): add alert reminders screen and notification preferences`
+
+### Progression Summary
+Added FeeoraAlert model, AlertCategory/AlertPriority enums, and kInitialAlerts covering fee dues, scholarship deadlines, application payments, and scheme updates.
+Created NotificationsScreen with unread summary banner, category/unread filter chips, tap-to-toggle read state, Mark all read action, and reminder preference toggles.
+Wired the HomeScreen notification bell button to open NotificationsScreen and added unit and widget tests for alert reminders.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [d873374] - 2026-12-31 15:14:26 IST
 
 - **Progression**: `33639ee` --> `373e86b` --> `d873374`
