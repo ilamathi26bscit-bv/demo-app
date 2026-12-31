@@ -4,6 +4,7 @@ import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/eligibility_section.dart';
 import '../widgets/fee_badge.dart';
+import '../widgets/required_documents_section.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
   const ServiceDetailScreen({
@@ -226,6 +227,14 @@ class ServiceDetailScreen extends StatelessWidget {
               const SizedBox(height: 18),
               EligibilitySection(
                 eligibility: service.eligibility,
+                accentColor: category.accentColor,
+                accentSoftColor: category.accentSoftColor,
+                darkAccentColor: category.darkAccentColor,
+                darkAccentSoftColor: category.darkAccentSoftColor,
+              ),
+              const SizedBox(height: 18),
+              RequiredDocumentsSection(
+                documents: service.requiredDocuments,
                 accentColor: category.accentColor,
                 accentSoftColor: category.accentSoftColor,
                 darkAccentColor: category.darkAccentColor,

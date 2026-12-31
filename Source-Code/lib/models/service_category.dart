@@ -23,6 +23,18 @@ class GovEligibilityDetails {
   final List<String> criteria;
 }
 
+class GovRequiredDocument {
+  const GovRequiredDocument({
+    required this.name,
+    required this.note,
+    this.isMandatory = true,
+  });
+
+  final String name;
+  final String note;
+  final bool isMandatory;
+}
+
 class GovServiceItem {
   const GovServiceItem({
     required this.id,
@@ -33,6 +45,7 @@ class GovServiceItem {
     required this.processingTime,
     required this.icon,
     required this.eligibility,
+    required this.requiredDocuments,
   });
 
   final String id;
@@ -43,6 +56,7 @@ class GovServiceItem {
   final String processingTime;
   final IconData icon;
   final GovEligibilityDetails eligibility;
+  final List<GovRequiredDocument> requiredDocuments;
 
   bool get isFreeFee => applicationFee == 0;
 
@@ -136,8 +150,11 @@ List<GovServiceSearchResult> searchGovServices(
               .contains(normalized) ||
           service.eligibility.criteria
               .any((rule) => rule.toLowerCase().contains(normalized));
+      final documentMatches = service.requiredDocuments
+          .any((doc) => doc.name.toLowerCase().contains(normalized));
       if (categoryMatches ||
           eligibilityMatches ||
+          documentMatches ||
           service.title.toLowerCase().contains(normalized) ||
           service.subtitle.toLowerCase().contains(normalized) ||
           service.feeLabel.toLowerCase().contains(normalized)) {
@@ -185,6 +202,29 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Must maintain an active Aadhaar-seeded personal bank account.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card',
+            note: 'Front and back scan for identity and e-KYC (PDF/JPG).',
+          ),
+          GovRequiredDocument(
+            name: 'Income Certificate',
+            note: 'Issued by Tahsildar within the last 12 months.',
+          ),
+          GovRequiredDocument(
+            name: 'Previous Mark Sheet',
+            note: 'Latest qualifying exam pass certificate or mark statement.',
+          ),
+          GovRequiredDocument(
+            name: 'Bank Passbook Copy',
+            note: 'First page showing account number, IFSC, and student name.',
+          ),
+          GovRequiredDocument(
+            name: 'Bonafide Certificate',
+            note: 'Current-year enrollment proof from school or college.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'edu_exam_fee',
@@ -204,6 +244,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Internal assessment marks must be submitted by the institution.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Student ID / Roll Number',
+            note: 'Current semester college or board registration card.',
+          ),
+          GovRequiredDocument(
+            name: 'Exam Application Form',
+            note: 'Filled subject list approved by department head.',
+          ),
+          GovRequiredDocument(
+            name: 'Passport-Size Photograph',
+            note: 'Recent clear photo on plain light background (JPG).',
+          ),
+          GovRequiredDocument(
+            name: 'Fee Concession Proof',
+            note: 'Required only if claiming category or merit waiver.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'edu_hall_ticket',
@@ -223,6 +282,20 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Student ID and registered mobile number must be verified.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Institution ID Card',
+            note: 'Clear copy of active student identity card.',
+          ),
+          GovRequiredDocument(
+            name: 'Last Fee Receipt',
+            note: 'Proof of cleared tuition or exam registration dues.',
+          ),
+          GovRequiredDocument(
+            name: 'Passport-Size Photograph',
+            note: 'Recent color photograph for hall ticket printing.',
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'edu_transfer',
@@ -242,6 +315,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Applicant must submit a valid transfer or no-objection request if applicable.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Transfer Certificate (TC)',
+            note: 'Issued by the last attended school, board, or university.',
+          ),
+          GovRequiredDocument(
+            name: 'Consolidated Mark Sheet',
+            note: 'Certified scan of final semester or board mark statement.',
+          ),
+          GovRequiredDocument(
+            name: 'Aadhaar Card / Passport',
+            note: 'Government identity proof matching academic name.',
+          ),
+          GovRequiredDocument(
+            name: 'Course Syllabus Copy',
+            note: 'Helpful for equivalence checks across different universities.',
+            isMandatory: false,
+          ),
+        ],
       ),
     ],
   ),
@@ -274,6 +366,24 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'All earning family members must disclose annual salary, business, or farm income.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card',
+            note: 'Identity proof of applicant (or parent for minor applicants).',
+          ),
+          GovRequiredDocument(
+            name: 'Ration / Smart Card',
+            note: 'Family address and household member verification proof.',
+          ),
+          GovRequiredDocument(
+            name: 'Salary Slip / Income Self-Declaration',
+            note: 'Latest 3 months payslip, ITR, or signed annual declaration.',
+          ),
+          GovRequiredDocument(
+            name: 'Passport-Size Photograph',
+            note: 'Recent digital photograph for certificate printing.',
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'cert_community',
@@ -293,6 +403,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Supporting lineage record (parent certificate or school TC) must be provided.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card',
+            note: 'Valid identity proof of the applicant or parent.',
+          ),
+          GovRequiredDocument(
+            name: 'Parent Community Certificate',
+            note: 'Copy of father, mother, or sibling certificate for lineage proof.',
+          ),
+          GovRequiredDocument(
+            name: 'Ration Card / Address Proof',
+            note: 'Local residential proof matching revenue jurisdiction.',
+          ),
+          GovRequiredDocument(
+            name: 'School Transfer Certificate (TC)',
+            note: 'Optional supporting record showing community entry.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'cert_birth',
@@ -312,6 +441,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Delayed registrations beyond 21 days require additional magistrate approval.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Hospital Discharge / Medical Slip',
+            note: 'Event confirmation document issued by hospital or doctor.',
+          ),
+          GovRequiredDocument(
+            name: 'Parent / Informant ID Proof',
+            note: 'Aadhaar card, passport, or voter ID of applicant.',
+          ),
+          GovRequiredDocument(
+            name: 'Address Proof',
+            note: 'Utility bill or ration card showing registered address.',
+          ),
+          GovRequiredDocument(
+            name: 'Affidavit for Late Entry',
+            note: 'Only needed if registration exceeded 21 days.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'cert_nativity',
@@ -331,6 +479,24 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Applicant must not hold an active duplicate domicile certificate in another state.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card',
+            note: 'Identity and current address verification.',
+          ),
+          GovRequiredDocument(
+            name: '5-Year Residence Proof',
+            note: 'Ration card, voter ID, property tax, or electricity bills.',
+          ),
+          GovRequiredDocument(
+            name: 'Birth Certificate / School TC',
+            note: 'Confirms place of birth or long-term schooling in the state.',
+          ),
+          GovRequiredDocument(
+            name: 'Passport-Size Photograph',
+            note: 'Recent clear color photograph (JPG/PNG).',
+          ),
+        ],
       ),
     ],
   ),
@@ -364,6 +530,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Must be medically fit and free from statutory disqualifications.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Educational Qualification Certificates',
+            note: 'SSLC, HSC, diploma, or degree certificates per post norm.',
+          ),
+          GovRequiredDocument(
+            name: 'Aadhaar / Government Photo ID',
+            note: 'Used for identity matching at exam center.',
+          ),
+          GovRequiredDocument(
+            name: 'Photograph & Signature Scan',
+            note: 'Passport photo and clear ink signature on white sheet.',
+          ),
+          GovRequiredDocument(
+            name: 'Community / PwD Certificate',
+            note: 'Required only if claiming age or fee relaxation.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'job_employment',
@@ -383,6 +568,21 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Cannot hold active full-time permanent government employment.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card & Address Proof',
+            note: 'Verifies district employment exchange jurisdiction.',
+          ),
+          GovRequiredDocument(
+            name: 'SSLC / Highest Mark Sheet',
+            note: 'Qualification record used for seniority registration.',
+          ),
+          GovRequiredDocument(
+            name: 'Community Certificate',
+            note: 'Recorded for priority roster eligibility.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'job_skill',
@@ -402,6 +602,21 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Minimum basic literacy or course-specific schooling level is required.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card',
+            note: 'Required for attendance tracking and certification.',
+          ),
+          GovRequiredDocument(
+            name: 'Educational Certificate',
+            note: 'Latest school or college completion mark sheet.',
+          ),
+          GovRequiredDocument(
+            name: 'Bank Account Details',
+            note: 'For stipend transfers where applicable.',
+            isMandatory: false,
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'job_admit',
@@ -421,6 +636,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'All original certificates must be presented on the scheduled verification date.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Written Exam Call Letter / Hall Ticket',
+            note: 'Download from portal with registration number.',
+          ),
+          GovRequiredDocument(
+            name: 'Original Educational Certificates',
+            note: 'All mark sheets and degree certificates in chronological order.',
+          ),
+          GovRequiredDocument(
+            name: 'Valid Photo ID Proof',
+            note: 'Aadhaar card, PAN, voter ID, or driving licence.',
+          ),
+          GovRequiredDocument(
+            name: 'Experience Certificate / NOC',
+            note: 'Required for employed candidates or experience-based posts.',
+            isMandatory: false,
+          ),
+        ],
       ),
     ],
   ),
@@ -454,6 +688,24 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'An active Aadhaar-linked savings bank account is mandatory for DBT payouts.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card & Age Proof',
+            note: 'Voter ID, birth certificate, or Aadhaar confirming 60+ age.',
+          ),
+          GovRequiredDocument(
+            name: 'Income / BPL Certificate',
+            note: 'Issued by revenue authority confirming household eligibility.',
+          ),
+          GovRequiredDocument(
+            name: 'Bank Passbook Copy',
+            note: 'Active Aadhaar-linked account for monthly DBT credit.',
+          ),
+          GovRequiredDocument(
+            name: 'Ration Card',
+            note: 'Confirms state residency and family unit details.',
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'wel_health',
@@ -473,6 +725,20 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Each listed member must complete Aadhaar e-KYC before hospital empanelment.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Ration / Family Smart Card',
+            note: 'Shows all eligible family members covered under the card.',
+          ),
+          GovRequiredDocument(
+            name: 'Aadhaar Cards of Members',
+            note: 'Required for individual e-KYC verification.',
+          ),
+          GovRequiredDocument(
+            name: 'Income Certificate',
+            note: 'Valid annual household income proof within scheme cap.',
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'wel_housing',
@@ -492,6 +758,24 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Household should not have previously availed any central/state housing subsidy.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Card & Ration Card',
+            note: 'Identity and household verification for applicant family.',
+          ),
+          GovRequiredDocument(
+            name: 'Income Certificate',
+            note: 'Proof of EWS or LIG annual income category.',
+          ),
+          GovRequiredDocument(
+            name: 'Land Title / Patta Document',
+            note: 'Clear ownership or allotment record for proposed house site.',
+          ),
+          GovRequiredDocument(
+            name: 'Bank Passbook Copy',
+            note: 'For direct installment transfers into beneficiary account.',
+          ),
+        ],
       ),
       GovServiceItem(
         id: 'wel_ration',
@@ -511,6 +795,25 @@ const List<GovServiceCategory> kGovServiceCategories = [
             'Birth certificate or marriage proof is required when adding new members.',
           ],
         ),
+        requiredDocuments: [
+          GovRequiredDocument(
+            name: 'Aadhaar Cards of All Members',
+            note: 'Identity and deduplication check across state records.',
+          ),
+          GovRequiredDocument(
+            name: 'Address Proof',
+            note: 'Electricity bill, rental agreement, or property tax receipt.',
+          ),
+          GovRequiredDocument(
+            name: 'Head of Family Photograph',
+            note: 'Recent passport-size color photo for smart card printing.',
+          ),
+          GovRequiredDocument(
+            name: 'Birth / Marriage Certificate',
+            note: 'Needed when adding newborn children or newly married spouse.',
+            isMandatory: false,
+          ),
+        ],
       ),
     ],
   ),

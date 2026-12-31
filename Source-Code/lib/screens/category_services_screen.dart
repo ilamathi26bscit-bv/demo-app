@@ -319,7 +319,7 @@ class _GovServiceTile extends StatelessWidget {
                         Icon(Icons.schedule, size: 13, color: subtitleColor),
                         const SizedBox(width: 4),
                         Text(
-                          service.processingTime,
+                          '${service.processingTime} • ${service.requiredDocuments.length} docs',
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w500,

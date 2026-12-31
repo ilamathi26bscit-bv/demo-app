@@ -165,8 +165,35 @@ void main() {
 
     expect(find.text('Portal Convenience Fee'), findsOneWidget);
     expect(find.text('Total Payable'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Eligibility Criteria'), 250);
     expect(find.text('Eligibility Criteria'), findsOneWidget);
     expect(find.text('Who can apply'), findsOneWidget);
     expect(find.text('Detailed Conditions'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Aadhaar Card'), 250);
+    expect(find.text('Required Documents'), findsOneWidget);
+    expect(find.text('0 / 4 ready'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Aadhaar Card'));
+    await tester.tap(find.text('Aadhaar Card'));
+    await tester.pump();
+    expect(find.text('1 / 4 ready'), findsOneWidget);
+  });
+
+  test('Every government application lists required documents', () {
+    for (final category in kGovServiceCategories) {
+      for (final service in category.services) {
+        expect(service.requiredDocuments.length, greaterThanOrEqualTo(3));
+        expect(
+          service.requiredDocuments.any((doc) => doc.isMandatory),
+          isTrue,
+        );
+        for (final doc in service.requiredDocuments) {
+          expect(doc.name, isNotEmpty);
+          expect(doc.note, isNotEmpty);
+        }
+      }
+    }
   });
 }
