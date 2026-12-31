@@ -386,4 +386,24 @@ void main() {
     await tester.scrollUntilVisible(find.text('Latest Updates'), 250);
     expect(find.text('Latest Updates'), findsOneWidget);
   });
+
+  testWidgets('Document Checklist screen tracks readiness and resets', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.scrollUntilVisible(find.text('Document Checklist'), 200);
+    await tester.tap(find.text('Document Checklist'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Essential Document Kit'), findsOneWidget);
+    expect(find.text('0 / 6 ready'), findsOneWidget);
+
+    await tester.tap(find.text('Aadhaar Card (Identity & e-KYC)'));
+    await tester.pump();
+    expect(find.text('1 / 6 ready'), findsOneWidget);
+
+    await tester.tap(find.text('Reset'));
+    await tester.pump();
+    expect(find.text('0 / 6 ready'), findsOneWidget);
+  });
 }

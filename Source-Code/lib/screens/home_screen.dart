@@ -14,6 +14,7 @@ import 'application_status_screen.dart';
 import 'category_services_screen.dart';
 import 'dashboard_screen.dart';
 import 'deadlines_screen.dart';
+import 'document_checklist_screen.dart';
 import 'faq_screen.dart';
 import 'help_support_screen.dart';
 import 'notifications_screen.dart';
@@ -111,6 +112,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const DashboardScreen(),
+      ),
+    );
+  }
+
+  void _openDocumentChecklist(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const DocumentChecklistScreen(),
       ),
     );
   }
@@ -447,6 +456,73 @@ class HomeScreen extends StatelessWidget {
                               ),
                               Text(
                                 'View status metrics, details, and latest updates',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: subtitleColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right,
+                          color: subtitleColor,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Material(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
+                  onTap: () => _openDocumentChecklist(context),
+                  borderRadius: BorderRadius.circular(18),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 13,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: borderColor),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF1A3354)
+                                : FeeoraColors.surfaceTint,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            Icons.checklist_rounded,
+                            color: isDark
+                                ? const Color(0xFF93C5FD)
+                                : FeeoraColors.primary,
+                            size: 21,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Document Checklist',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: titleColor,
+                                ),
+                              ),
+                              Text(
+                                'Prepare required documents before applying',
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   color: subtitleColor,
