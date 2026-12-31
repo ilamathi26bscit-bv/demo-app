@@ -8,6 +8,7 @@ import 'package:rainwater_calculator/models/faq_item.dart';
 import 'package:rainwater_calculator/models/government_scheme.dart';
 import 'package:rainwater_calculator/models/notification_alert.dart';
 import 'package:rainwater_calculator/models/service_category.dart';
+import 'package:rainwater_calculator/models/user_profile.dart';
 import 'package:rainwater_calculator/widgets/feeora_search_bar.dart';
 import 'package:rainwater_calculator/widgets/service_category_card.dart';
 
@@ -313,6 +314,7 @@ void main() {
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.text('Help & Support'), 250);
     await tester.tap(find.text('Help & Support'));
     await tester.pumpAndSettle();
     expect(find.text('We are here to help'), findsOneWidget);
@@ -341,5 +343,32 @@ void main() {
         expect(service.officialUrl, startsWith('https://'));
       }
     }
+  });
+
+  testWidgets('Profile page allows editing personal information', (
+    tester,
+  ) async {
+    expect(isValidProfileEmail('user@example.com'), isTrue);
+    expect(isValidProfileEmail('bad-email'), isFalse);
+    expect(isValidProfilePhone('9876543210'), isTrue);
+    expect(isValidProfilePhone('12345'), isFalse);
+
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Personal Information'), findsOneWidget);
+    expect(find.text(kDefaultUserProfile.fullName), findsOneWidget);
+
+    await tester.tap(find.text('Edit Personal Information'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Ananya R');
+    await tester.scrollUntilVisible(find.text('Save Changes'), 250);
+    await tester.tap(find.text('Save Changes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ananya R'), findsOneWidget);
+    expect(find.text('AR'), findsOneWidget);
   });
 }
