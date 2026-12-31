@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [94d9a3c] - 2026-12-31 15:06:31 IST
+
+- **Progression**: `b8ed0a0` --> `65296fc` --> `94d9a3c`
+- **Old Commit Hash**: `b8ed0a0` (changelog commit: `65296fc`)
+- **New Commit Hash**: `94d9a3c`
+- **Timestamp (IST)**: `2026-12-31 15:06:31 IST`
+- **Commit Message**: `feat(fees): clearly display application fees and breakdown for every service`
+
+### Progression Summary
+Added numeric applicationFee metadata plus feeSummaryLabel, formattedFeeWithZero, and category feeRangeLabel helpers in GovServiceItem and GovServiceCategory.
+Created a reusable FeeBadge widget and displayed explicit application fees and fee ranges across ServiceCategoryCard, ServicesScreen, SearchScreen, and CategoryServicesScreen.
+Added a Fee Transparency note and an interactive fee breakdown bottom sheet (Application Fee, Portal Convenience Fee, Total Payable) on CategoryServicesScreen, plus unit and widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [b8ed0a0] - 2026-12-31 15:05:02 IST
 
 - **Progression**: `523710e` --> `8709e6e` --> `b8ed0a0`
