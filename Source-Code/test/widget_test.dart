@@ -179,6 +179,11 @@ void main() {
     await tester.tap(find.text('Aadhaar Card'));
     await tester.pump();
     expect(find.text('1 / 4 ready'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('How to Apply'), 250);
+    expect(find.text('How to Apply'), findsOneWidget);
+    expect(find.text('4 steps'), findsOneWidget);
+    expect(find.text('Verify Resident Profile'), findsOneWidget);
   });
 
   test('Every government application lists required documents', () {
@@ -192,6 +197,18 @@ void main() {
         for (final doc in service.requiredDocuments) {
           expect(doc.name, isNotEmpty);
           expect(doc.note, isNotEmpty);
+        }
+      }
+    }
+  });
+
+  test('Every government service provides step-by-step instructions', () {
+    for (final category in kGovServiceCategories) {
+      for (final service in category.services) {
+        expect(service.applicationSteps.length, greaterThanOrEqualTo(4));
+        for (final step in service.applicationSteps) {
+          expect(step.title, isNotEmpty);
+          expect(step.description, isNotEmpty);
         }
       }
     }
