@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8122714] - 2026-12-31 15:08:17 IST
+
+- **Progression**: `94d9a3c` --> `1b5089b` --> `8122714`
+- **Old Commit Hash**: `94d9a3c` (changelog commit: `1b5089b`)
+- **New Commit Hash**: `8122714`
+- **Timestamp (IST)**: `2026-12-31 15:08:17 IST`
+- **Commit Message**: `feat(eligibility): add detailed eligibility criteria for every government application`
+
+### Progression Summary
+Added GovEligibilityDetails (targetGroup, ageLimit, incomeLimit, and 3-4 detailed criteria bullets) to all 16 government services in service_category.dart and extended searchGovServices to match eligibility text.
+Created EligibilitySection widget and dedicated ServiceDetailScreen presenting the hero summary, Application Fee Breakdown, and detailed Eligibility Criteria in a readable layout.
+Updated CategoryServicesScreen to preview age and income eligibility inline and wired CategoryServicesScreen, ServicesScreen search results, and SearchScreen results to open ServiceDetailScreen; updated unit and widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [94d9a3c] - 2026-12-31 15:06:31 IST
 
 - **Progression**: `b8ed0a0` --> `65296fc` --> `94d9a3c`
