@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2139a10] - 2026-12-31 15:32:31 IST
+
+- **Progression**: `27024c1` --> `2139a10`
+- **Old Commit Hash**: `27024c1`
+- **New Commit Hash**: `2139a10`
+- **Timestamp (IST)**: `2026-12-31 15:32:31 IST`
+- **Commit Message**: `feat(announcements): add newly announced government services and schemes section`
+
+### Progression Summary
+Added GovAnnouncement model, AnnouncementType enum, and kNewAnnouncements catalog covering 5 newly launched government schemes and fast-track services.
+Created NewAnnouncementsScreen with NEW badges, filter chips (All, New Schemes, New Services), fee badges, announcement dates, and deadline labels.
+Added a Newly Announced preview section on HomeScreen and a widget test verifying rendering and filtering.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [commit-40] - 2026-12-31 15:27:48 IST
 
 - **Progression**: `62372f5` --> `7e49ba3` --> `commit-40`
