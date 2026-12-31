@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/widgets/service_category_card.dart';
 
 void main() {
   testWidgets('Feeora home page and navigation render properly', (tester) async {
@@ -53,5 +54,26 @@ void main() {
     await tester.tap(find.text('4 Receipts'));
     await tester.pumpAndSettle();
     expect(find.text('Library & Lab Fee'), findsWidgets);
+  });
+
+  testWidgets('Government service categories render and open detail view', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+
+    expect(find.text('Government Services'), findsWidgets);
+    expect(find.text('Education'), findsWidgets);
+    expect(find.text('Certificates'), findsWidgets);
+    expect(find.text('Jobs'), findsWidgets);
+    expect(find.text('Welfare Schemes'), findsWidgets);
+
+    await tester.tap(find.text('Services'));
+    await tester.pumpAndSettle();
+    expect(find.text('Browse by category'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ServiceCategoryCard, 'Certificates'));
+    await tester.pumpAndSettle();
+    expect(find.text('Available Services'), findsOneWidget);
+    expect(find.text('Nativity & Residence Proof'), findsOneWidget);
   });
 }

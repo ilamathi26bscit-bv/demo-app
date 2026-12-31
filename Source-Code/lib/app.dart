@@ -4,6 +4,7 @@ import 'screens/fees_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/services_screen.dart';
 import 'theme/app_theme.dart';
 
 class FeeoraApp extends StatefulWidget {
@@ -21,10 +22,12 @@ class _FeeoraAppState extends State<FeeoraApp> {
   Widget build(BuildContext context) {
     final destinations = <Widget>[
       HomeScreen(
-        onOpenFees: () => setState(() => _selectedIndex = 1),
-        onOpenHistory: () => setState(() => _selectedIndex = 2),
-        onOpenProfile: () => setState(() => _selectedIndex = 3),
+        onOpenServices: () => setState(() => _selectedIndex = 1),
+        onOpenFees: () => setState(() => _selectedIndex = 2),
+        onOpenHistory: () => setState(() => _selectedIndex = 3),
+        onOpenProfile: () => setState(() => _selectedIndex = 4),
       ),
+      const ServicesScreen(),
       const FeesScreen(),
       const HistoryScreen(),
       const ProfileScreen(),
@@ -70,6 +73,11 @@ class _FeeoraAppState extends State<FeeoraApp> {
                     icon: Icon(Icons.home_outlined),
                     selectedIcon: Icon(Icons.home),
                     label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.grid_view_outlined),
+                    selectedIcon: Icon(Icons.grid_view_rounded),
+                    label: 'Services',
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.receipt_long_outlined),

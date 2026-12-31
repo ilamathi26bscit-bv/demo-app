@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_list_tile.dart';
 import '../widgets/feeora_logo.dart';
 import '../widgets/home_hero_card.dart';
 import '../widgets/quick_action_tile.dart';
+import '../widgets/service_category_card.dart';
+import 'category_services_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -12,11 +15,21 @@ class HomeScreen extends StatelessWidget {
     required this.onOpenFees,
     required this.onOpenHistory,
     required this.onOpenProfile,
+    this.onOpenServices,
   });
 
   final VoidCallback onOpenFees;
   final VoidCallback onOpenHistory;
   final VoidCallback onOpenProfile;
+  final VoidCallback? onOpenServices;
+
+  void _openCategory(BuildContext context, GovServiceCategory category) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryServicesScreen(category: category),
+      ),
+    );
+  }
 
   void _showComingSoon(BuildContext context, String feature) {
     ScaffoldMessenger.of(context)
@@ -261,9 +274,68 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
-          const SizedBox(height: 24),
-          _SectionHeader(
-            title: 'Upcoming Fees',
+              const SizedBox(height: 24),
+              _SectionHeader(
+                title: 'Government Services',
+                actionLabel: 'View all',
+                onAction: onOpenServices ??
+                    () => _openCategory(context, kGovServiceCategories.first),
+                titleColor: titleColor,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 12),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: ServiceCategoryCard(
+                        category: kGovServiceCategories[0],
+                        compact: true,
+                        onTap: () =>
+                            _openCategory(context, kGovServiceCategories[0]),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ServiceCategoryCard(
+                        category: kGovServiceCategories[1],
+                        compact: true,
+                        onTap: () =>
+                            _openCategory(context, kGovServiceCategories[1]),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: ServiceCategoryCard(
+                        category: kGovServiceCategories[2],
+                        compact: true,
+                        onTap: () =>
+                            _openCategory(context, kGovServiceCategories[2]),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ServiceCategoryCard(
+                        category: kGovServiceCategories[3],
+                        compact: true,
+                        onTap: () =>
+                            _openCategory(context, kGovServiceCategories[3]),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              _SectionHeader(
+                title: 'Upcoming Fees',
             actionLabel: 'See all',
             onAction: onOpenFees,
             titleColor: titleColor,
