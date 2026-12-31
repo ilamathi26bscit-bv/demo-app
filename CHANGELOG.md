@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d48e93e] - 2026-12-31 15:17:06 IST
+
+- **Progression**: `424e4c7` --> `dfb7132` --> `d48e93e`
+- **Old Commit Hash**: `424e4c7` (changelog commit: `dfb7132`)
+- **New Commit Hash**: `d48e93e`
+- **Timestamp (IST)**: `2026-12-31 15:17:06 IST`
+- **Commit Message**: `feat(deadlines): display important application deadlines and last dates`
+
+### Progression Summary
+Added ApplicationDeadline model, DeadlineUrgency enum, and kImportantDeadlines covering 6 key fee, scholarship, skill, exam, and housing last dates.
+Created DeadlinesScreen with closing-soon summary banner, urgency filter chips (All, Closing Soon, Upcoming, Open), fee badges, and days-left indicators.
+Added an Important Deadlines preview section on HomeScreen linking to DeadlinesScreen, plus widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [424e4c7] - 2026-12-31 15:16:34 IST
 
 - **Progression**: `cc9af93` --> `ae3ecf0` --> `424e4c7`
