@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [627d5c6] - 2026-12-31 15:23:46 IST
+
+- **Progression**: `0358f79` --> `04ff9cb` --> `627d5c6`
+- **Old Commit Hash**: `0358f79` (changelog commit: `04ff9cb`)
+- **New Commit Hash**: `627d5c6`
+- **Timestamp (IST)**: `2026-12-31 15:23:46 IST`
+- **Commit Message**: `feat(links): add official government portal links and clean duplicate blocks`
+
+### Progression Summary
+Added officialPortalName and officialUrl fields to GovServiceItem for all 16 government services pointing to verified https:// government portals (NSP, TN e-Sevai, CRS, NCS, Skill India, TNPSC, NSAP, PM-JAY, PMAY, TNPDS, DigiLocker, Education Portal).
+Created OfficialPortalCard widget displaying an Official badge, portal name, selectable URL, and one-tap Copy Official Link button using Clipboard.setData, integrated into ServiceDetailScreen.
+Removed duplicate GovRequiredDocument/GovApplicationStep definitions and duplicate field blocks introduced earlier in service_category.dart, and verified zero errors across all Dart files with updated unit and widget tests.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [0358f79] - 2026-12-31 15:21:44 IST
 
 - **Progression**: `7425fe1` --> `97919e1` --> `0358f79`
