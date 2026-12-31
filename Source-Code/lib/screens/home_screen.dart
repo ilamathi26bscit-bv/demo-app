@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/application_deadline.dart';
 import '../models/government_scheme.dart';
+import '../models/new_announcement.dart';
 import '../models/service_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fee_list_tile.dart';
@@ -17,6 +18,7 @@ import 'deadlines_screen.dart';
 import 'document_checklist_screen.dart';
 import 'faq_screen.dart';
 import 'help_support_screen.dart';
+import 'new_announcements_screen.dart';
 import 'notifications_screen.dart';
 import 'scheme_detail_screen.dart';
 import 'schemes_screen.dart';
@@ -120,6 +122,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const DocumentChecklistScreen(),
+      ),
+    );
+  }
+
+  void _openAnnouncements(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const NewAnnouncementsScreen(),
       ),
     );
   }
@@ -729,6 +739,104 @@ class HomeScreen extends StatelessWidget {
                                 color: isDark
                                     ? const Color(0xFFFCD34D)
                                     : FeeoraColors.warning,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+              const SizedBox(height: 14),
+              _SectionHeader(
+                title: 'Newly Announced',
+                actionLabel: 'See all',
+                onAction: () => _openAnnouncements(context),
+                titleColor: titleColor,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 12),
+              for (final item in kNewAnnouncements.take(2)) ...[
+                Material(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    onTap: () => _openAnnouncements(context),
+                    borderRadius: BorderRadius.circular(18),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: borderColor),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? const Color(0xFF1A3354)
+                                  : FeeoraColors.surfaceTint,
+                              borderRadius: BorderRadius.circular(13),
+                            ),
+                            child: Icon(
+                              item.icon,
+                              size: 22,
+                              color: isDark
+                                  ? const Color(0xFF93C5FD)
+                                  : FeeoraColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: titleColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${item.typeLabel} • ${item.announcedDate}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: subtitleColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? const Color(0xFF143526)
+                                  : FeeoraColors.successSoft,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              'NEW',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                color: isDark
+                                    ? const Color(0xFF86EFAC)
+                                    : FeeoraColors.success,
                               ),
                             ),
                           ),

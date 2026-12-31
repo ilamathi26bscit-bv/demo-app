@@ -415,4 +415,23 @@ void main() {
     await tester.pump();
     expect(find.text('0 / 6 ready'), findsOneWidget);
   });
+
+  testWidgets('Newly Announced section opens launches and filters by type', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const FeeoraApp());
+    await tester.scrollUntilVisible(find.text('Newly Announced'), 250);
+    expect(find.text('Newly Announced'), findsOneWidget);
+
+    await tester.tap(find.text('Digital Merit Grant 2027'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Latest Government Launches'), findsOneWidget);
+    expect(find.text('Same-Day e-Certificate Desk'), findsOneWidget);
+
+    await tester.tap(find.text('New Schemes'));
+    await tester.pump();
+    expect(find.text('Same-Day e-Certificate Desk'), findsNothing);
+    expect(find.text('Digital Merit Grant 2027'), findsOneWidget);
+  });
 }
