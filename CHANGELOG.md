@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [62372f5] - 2026-12-31 15:27:02 IST
+
+- **Progression**: `c5b5642` --> `4810d79` --> `62372f5`
+- **Old Commit Hash**: `c5b5642` (changelog commit: `4810d79`)
+- **New Commit Hash**: `62372f5`
+- **Timestamp (IST)**: `2026-12-31 15:27:02 IST`
+- **Commit Message**: `feat(checklist): add standalone pre-application document checklist`
+
+### Progression Summary
+Created DocumentChecklistScreen with an Essential Document Kit and category/service selector chips to prepare required documents for any of the 16 government services.
+Reused RequiredDocumentsSection with a reset action, live readiness progress bar, and scanning tips card.
+Wired a Document Checklist entry card onto HomeScreen and added widget tests verifying readiness tracking and reset.
+
+### Keylogger Report
+Untracked log files (2026-12-31__13-02-28.log, 2026-12-31__14-37-34.log, 2026-12-31__15-02-38.log) exist in setup/keylogger/Windows/logs/.
+Per repository privacy rules, keylogger log files were not staged, committed, or modified.
+Their contents were not read during this commit workflow.
+
+---
+
 ## [c5b5642] - 2026-12-31 15:26:13 IST
 
 - **Progression**: `3f96366` --> `996ca8e` --> `c5b5642`
